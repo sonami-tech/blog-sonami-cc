@@ -4,6 +4,7 @@ title: "Understanding CKB Lock Value Relationships"
 slug: "understanding-ckb-lock-value-relationships"
 permalink: /posts/{{ slug }}/
 date: 2025-09-18
+eleventyExcludeFromCollections: true
 layout: layouts/post.njk
 
 # STANDARD FIELDS  
