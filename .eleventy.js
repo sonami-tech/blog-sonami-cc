@@ -6,6 +6,13 @@ import markdownItToc from "markdown-it-table-of-contents";
 import { DateTime } from "luxon";
 
 export default function(eleventyConfig) {
+	// Drafts: include during --serve/--watch; omit from production builds
+	eleventyConfig.addPreprocessor("drafts", "*", (data, content) => {
+		if (data.draft && process.env.ELEVENTY_RUN_MODE === "build") {
+			return false;
+		}
+	});
+
 	// Add syntax highlighting plugin
 	eleventyConfig.addPlugin(syntaxHighlight);
 

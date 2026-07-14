@@ -4,7 +4,7 @@ title: "Design Patterns: UTXO Transfers Using the Cell Model"
 slug: "design-patterns-utxo-transfers-cell-model"
 permalink: /posts/{{ slug }}/
 date: 2025-09-02
-eleventyExcludeFromCollections: true
+draft: true
 layout: layouts/post.njk
 
 # STANDARD FIELDS  

@@ -4,7 +4,7 @@ title: "Using the CKBHash Function in CKB Development"
 slug: "using-the-ckbhash-function-in-ckb-development"
 permalink: /posts/{{ slug }}/
 date: 2025-09-10
-eleventyExcludeFromCollections: true
+draft: true
 layout: layouts/post.njk
 
 # STANDARD FIELDS  
