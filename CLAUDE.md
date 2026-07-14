@@ -82,7 +82,7 @@ When testing the website:
 ## Content Guidelines
 - All content lives in the `src/` directory.
 - Blog posts go in `src/posts/` as Markdown files.
-- Each post must have frontmatter with: title, slug, date.
+- See `POSTS.md` for detailed post creation guidelines, including the template at `src/posts/000-template.md`.
 - Code blocks in Markdown will have syntax highlighting.
 
 ## Styling Approach
