@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 1200" role="img" aria-labelledby="title desc">
+  <title id="title">Harbor pattern (Fractal standard)</title>
+  <desc id="desc">Task: Send 75 WOLF coin to receiver. Initial state: Sender has a Fractal cell with 75 WOLF coin and 150 CKB (owned by sender). Receiver has a cell with 150 CKB (regular cell). Harbor has a Harbor cell with 150 CKB (open for public use). Aggregator: Sender owns 75 WOLF coin. Can transfer. After transfer to Harbor: Sender has a Fractal cell with 0 WOLF coin and 150 CKB (assets moved to Harbor). Receiver has a cell with 150 CKB (regular cell). Harbor has a Harbor cell with 75 WOLF coin and 150 CKB (stored; owned by receiver). Aggregator: Receiver owns 75 WOLF coin. In Harbor; can transfer. After registration (optional; needed to claim): Sender has a Fractal cell with 0 WOLF coin and 150 CKB (unchanged). Receiver has a Fractal cell with 150 CKB (converted to Fractal cell). Harbor has a Harbor cell with 75 WOLF coin and 150 CKB (stored; owned by receiver). Aggregator: Receiver owns 75 WOLF coin. In Harbor; can transfer. After claim (optional): Sender has a Fractal cell with 0 WOLF coin and 150 CKB (unchanged). Receiver has a Fractal cell with 75 WOLF coin and 150 CKB (assets moved from Harbor). Harbor has a Harbor cell with 150 CKB (cleared after claim). Aggregator: Receiver owns 75 WOLF coin. Can transfer.</desc>
+  <style>
+    text { font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; }
+    .task { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .col { font-size: 12px; font-weight: 700; fill: #64748b; letter-spacing: 0.08em; }
+    .stage { font-size: 15px; font-weight: 700; fill: #334155; }
+    .rule { stroke: #e2e8f0; stroke-width: 1.5; }
+    .same { fill: #fff; stroke: #e2e8f0; stroke-width: 1.5; }
+    .hot { fill: #f0f9ff; stroke: #0284c7; stroke-width: 2; }
+    .empty { fill: none; stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .kind { font-size: 11px; font-weight: 700; fill: #0369a1; letter-spacing: 0.06em; }
+    .amt { font-size: 14px; font-weight: 700; }
+    .tok { fill: #7c3aed; } .ckb { fill: #334155; } .plus { fill: #94a3b8; font-weight: 400; }
+    .note { font-size: 12.5px; fill: #64748b; }
+    .agg { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1; }
+    .aggtext { font-size: 12.5px; fill: #334155; }
+  </style>
+
+  <rect width="520" height="1200" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+
+  <text class="task" x="20" y="36">Task: Send 75 WOLF coin to receiver</text>
+  <text class="col" x="20" y="66">SENDER</text>
+  <text class="col" x="268" y="66">RECEIVER</text>
+
+  <!-- Initial state -->
+  <text class="stage" x="20" y="91">Initial state</text>
+  <path class="rule" d="M20,100 L500,100"/>
+  <g>
+    <rect class="same" x="20" y="110" width="232" height="74" rx="10"/>
+    <text class="kind" x="34" y="132">FRACTAL CELL</text>
+    <text class="amt" x="34" y="153"><tspan class="tok">75 WOLF coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">150 CKB</tspan></text>
+    <text class="note" x="34" y="171">owned by sender</text>
+  </g>
+  <g>
+    <rect class="same" x="268" y="110" width="232" height="57" rx="10"/>
+    <text class="amt" x="282" y="136"><tspan class="ckb">150 CKB</tspan></text>
+    <text class="note" x="282" y="154">regular cell</text>
+  </g>
+  <text class="col" x="20" y="207">HARBOR</text>
+  <g>
+    <rect class="same" x="20" y="214" width="480" height="74" rx="10"/>
+    <text class="kind" x="34" y="236">HARBOR CELL</text>
+    <text class="amt" x="34" y="257"><tspan class="ckb">150 CKB</tspan></text>
+    <text class="note" x="34" y="275">open for public use</text>
+  </g>
+  <rect class="agg" x="20" y="298" width="480" height="30" rx="8"/>
+  <text class="aggtext" x="32" y="318"><tspan font-weight="700">Aggregator:</tspan> Sender owns 75 WOLF coin. Can transfer.</text>
+
+  <!-- After transfer to Harbor -->
+  <text class="stage" x="20" y="365">After transfer to Harbor</text>
+  <path class="rule" d="M20,374 L500,374"/>
+  <g>
+    <rect class="hot" x="20" y="384" width="232" height="74" rx="10"/>
+    <text class="kind" x="34" y="406">FRACTAL CELL</text>
+    <text class="amt" x="34" y="427"><tspan class="tok">0 WOLF coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">150 CKB</tspan></text>
+    <text class="note" x="34" y="445">assets moved to Harbor</text>
+  </g>
+  <g>
+    <rect class="same" x="268" y="384" width="232" height="57" rx="10"/>
+    <text class="amt" x="282" y="410"><tspan class="ckb">150 CKB</tspan></text>
+    <text class="note" x="282" y="428">regular cell</text>
+  </g>
+  <text class="col" x="20" y="481">HARBOR</text>
+  <g>
+    <rect class="hot" x="20" y="488" width="480" height="74" rx="10"/>
+    <text class="kind" x="34" y="510">HARBOR CELL</text>
+    <text class="amt" x="34" y="531"><tspan class="tok">75 WOLF coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">150 CKB</tspan></text>
+    <text class="note" x="34" y="549">stored; owned by receiver</text>
+  </g>
+  <rect class="agg" x="20" y="572" width="480" height="30" rx="8"/>
+  <text class="aggtext" x="32" y="592"><tspan font-weight="700">Aggregator:</tspan> Receiver owns 75 WOLF coin. In Harbor; can transfer.</text>
+
+  <!-- After registration (optional; needed to claim) -->
+  <text class="stage" x="20" y="639">After registration (optional; needed to claim)</text>
+  <path class="rule" d="M20,648 L500,648"/>
+  <g>
+    <rect class="same" x="20" y="658" width="232" height="74" rx="10"/>
+    <text class="kind" x="34" y="680">FRACTAL CELL</text>
+    <text class="amt" x="34" y="701"><tspan class="tok">0 WOLF coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">150 CKB</tspan></text>
+    <text class="note" x="34" y="719">unchanged</text>
+  </g>
+  <g>
+    <rect class="hot" x="268" y="658" width="232" height="74" rx="10"/>
+    <text class="kind" x="282" y="680">FRACTAL CELL</text>
+    <text class="amt" x="282" y="701"><tspan class="ckb">150 CKB</tspan></text>
+    <text class="note" x="282" y="719">converted to Fractal cell</text>
+  </g>
+  <text class="col" x="20" y="755">HARBOR</text>
+  <g>
+    <rect class="same" x="20" y="762" width="480" height="74" rx="10"/>
+    <text class="kind" x="34" y="784">HARBOR CELL</text>
+    <text class="amt" x="34" y="805"><tspan class="tok">75 WOLF coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">150 CKB</tspan></text>
+    <text class="note" x="34" y="823">stored; owned by receiver</text>
+  </g>
+  <rect class="agg" x="20" y="846" width="480" height="30" rx="8"/>
+  <text class="aggtext" x="32" y="866"><tspan font-weight="700">Aggregator:</tspan> Receiver owns 75 WOLF coin. In Harbor; can transfer.</text>
+
+  <!-- After claim (optional) -->
+  <text class="stage" x="20" y="913">After claim (optional)</text>
+  <path class="rule" d="M20,922 L500,922"/>
+  <g>
+    <rect class="same" x="20" y="932" width="232" height="74" rx="10"/>
+    <text class="kind" x="34" y="954">FRACTAL CELL</text>
+    <text class="amt" x="34" y="975"><tspan class="tok">0 WOLF coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">150 CKB</tspan></text>
+    <text class="note" x="34" y="993">unchanged</text>
+  </g>
+  <g>
+    <rect class="hot" x="268" y="932" width="232" height="74" rx="10"/>
+    <text class="kind" x="282" y="954">FRACTAL CELL</text>
+    <text class="amt" x="282" y="975"><tspan class="tok">75 WOLF coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">150 CKB</tspan></text>
+    <text class="note" x="282" y="993">assets moved from Harbor</text>
+  </g>
+  <text class="col" x="20" y="1029">HARBOR</text>
+  <g>
+    <rect class="hot" x="20" y="1036" width="480" height="74" rx="10"/>
+    <text class="kind" x="34" y="1058">HARBOR CELL</text>
+    <text class="amt" x="34" y="1079"><tspan class="ckb">150 CKB</tspan></text>
+    <text class="note" x="34" y="1097">cleared after claim</text>
+  </g>
+  <rect class="agg" x="20" y="1120" width="480" height="30" rx="8"/>
+  <text class="aggtext" x="32" y="1140"><tspan font-weight="700">Aggregator:</tspan> Receiver owns 75 WOLF coin. Can transfer.</text>
+
+  <!-- Legend. -->
+  <rect class="hot" x="20" y="1168" width="18" height="14" rx="4"/>
+  <text class="note" x="46" y="1180">New or changed in this step</text>
+  <rect class="same" x="248" y="1168" width="18" height="14" rx="4"/>
+  <text class="note" x="274" y="1180">Unchanged</text>
+</svg>

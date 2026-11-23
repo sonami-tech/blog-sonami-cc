@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 589" role="img" aria-labelledby="title desc">
+  <title id="title">Anyone-Can-Pay (ACP) pattern</title>
+  <desc id="desc">Task: Send 50 PIG coin to receiver. Initial state: Sender has a cell with 200 PIG coin and 500 CKB. Receiver has a cell with 300 CKB. After ACP cell creation (one time): Sender has a cell with 200 PIG coin and 500 CKB (unchanged). Receiver has an ACP cell with 142 CKB (new, empty ACP cell), and a cell with 158 CKB (remaining regular cell). After transfer: Sender has a cell with 150 PIG coin and 500 CKB (remaining in cell). Receiver has an ACP cell with 50 PIG coin and 142 CKB (assets added to ACP cell), and a cell with 158 CKB (remaining regular cell).</desc>
+  <style>
+    text { font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; }
+    .task { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .col { font-size: 12px; font-weight: 700; fill: #64748b; letter-spacing: 0.08em; }
+    .stage { font-size: 15px; font-weight: 700; fill: #334155; }
+    .rule { stroke: #e2e8f0; stroke-width: 1.5; }
+    .same { fill: #fff; stroke: #e2e8f0; stroke-width: 1.5; }
+    .hot { fill: #f0f9ff; stroke: #0284c7; stroke-width: 2; }
+    .empty { fill: none; stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .kind { font-size: 11px; font-weight: 700; fill: #0369a1; letter-spacing: 0.06em; }
+    .amt { font-size: 14px; font-weight: 700; }
+    .tok { fill: #7c3aed; } .ckb { fill: #334155; } .plus { fill: #94a3b8; font-weight: 400; }
+    .note { font-size: 12.5px; fill: #64748b; }
+    .agg { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1; }
+    .aggtext { font-size: 12.5px; fill: #334155; }
+  </style>
+
+  <rect width="520" height="589" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+
+  <text class="task" x="20" y="36">Task: Send 50 PIG coin to receiver</text>
+  <text class="col" x="20" y="66">SENDER</text>
+  <text class="col" x="268" y="66">RECEIVER</text>
+
+  <!-- Initial state -->
+  <text class="stage" x="20" y="91">Initial state</text>
+  <path class="rule" d="M20,100 L500,100"/>
+  <g>
+    <rect class="same" x="20" y="110" width="232" height="39" rx="10"/>
+    <text class="amt" x="34" y="136"><tspan class="tok">200 PIG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">500 CKB</tspan></text>
+  </g>
+  <g>
+    <rect class="same" x="268" y="110" width="232" height="39" rx="10"/>
+    <text class="amt" x="282" y="136"><tspan class="ckb">300 CKB</tspan></text>
+  </g>
+
+  <!-- After ACP cell creation (one time) -->
+  <text class="stage" x="20" y="186">After ACP cell creation (one time)</text>
+  <path class="rule" d="M20,195 L500,195"/>
+  <g>
+    <rect class="same" x="20" y="205" width="232" height="57" rx="10"/>
+    <text class="amt" x="34" y="231"><tspan class="tok">200 PIG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">500 CKB</tspan></text>
+    <text class="note" x="34" y="249">unchanged</text>
+  </g>
+  <g>
+    <rect class="hot" x="268" y="205" width="232" height="74" rx="10"/>
+    <text class="kind" x="282" y="227">ACP CELL</text>
+    <text class="amt" x="282" y="248"><tspan class="ckb">142 CKB</tspan></text>
+    <text class="note" x="282" y="266">new, empty ACP cell</text>
+  </g>
+  <g>
+    <rect class="hot" x="268" y="287" width="232" height="57" rx="10"/>
+    <text class="amt" x="282" y="313"><tspan class="ckb">158 CKB</tspan></text>
+    <text class="note" x="282" y="331">remaining regular cell</text>
+  </g>
+
+  <!-- After transfer -->
+  <text class="stage" x="20" y="381">After transfer</text>
+  <path class="rule" d="M20,390 L500,390"/>
+  <g>
+    <rect class="hot" x="20" y="400" width="232" height="57" rx="10"/>
+    <text class="amt" x="34" y="426"><tspan class="tok">150 PIG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">500 CKB</tspan></text>
+    <text class="note" x="34" y="444">remaining in cell</text>
+  </g>
+  <g>
+    <rect class="hot" x="268" y="400" width="232" height="74" rx="10"/>
+    <text class="kind" x="282" y="422">ACP CELL</text>
+    <text class="amt" x="282" y="443"><tspan class="tok">50 PIG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">142 CKB</tspan></text>
+    <text class="note" x="282" y="461">assets added to ACP cell</text>
+  </g>
+  <g>
+    <rect class="same" x="268" y="482" width="232" height="57" rx="10"/>
+    <text class="amt" x="282" y="508"><tspan class="ckb">158 CKB</tspan></text>
+    <text class="note" x="282" y="526">remaining regular cell</text>
+  </g>
+
+  <!-- Legend. -->
+  <rect class="hot" x="20" y="557" width="18" height="14" rx="4"/>
+  <text class="note" x="46" y="569">New or changed in this step</text>
+  <rect class="same" x="248" y="557" width="18" height="14" rx="4"/>
+  <text class="note" x="274" y="569">Unchanged</text>
+</svg>

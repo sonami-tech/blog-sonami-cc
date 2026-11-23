@@ -40,27 +40,13 @@ The challenge is that when you send an asset to someone else, a cell must be cre
 
 Several patterns can be used to address state rent costs for asset transfers. Each pattern balances simplicity, cost distribution, and trust requirements differently.
 
-```
-Diagram Conventions:
-- [Content] = Cell (contains assets and CKB capacity).
-- (Content) = Descriptive notes about the state.
-- TX fees not included for simplicity.
-```
+In the diagrams below, each box is a cell that holds assets and CKB capacity. A blue box is new or changed in that step. Transaction fees are left out for simplicity.
 
 ### Sender Pays State Rent Pattern
 
 The sender covers all state rent costs for the receiver's new cell. The asset transfer creates a cell owned by the receiver with capacity paid entirely by the sender.
 
-```
-Task: Send 50 CAT coin to receiver.
-
-Initial State:
-Sender: [200 CAT coin + 500 CKB]    Receiver: (no assets or cells)
-
-After Transfer:
-Sender: [150 CAT coin + 358 CKB]    Receiver: [50 CAT coin + 142 CKB]
-        (remaining in cell)                   (new asset cell)
-```
+![Task: Send 50 CAT coin to receiver. Initial state: Sender has a cell with 200 CAT coin and 500 CKB. Receiver has no cells. After transfer: Sender has a cell with 150 CAT coin and 358 CKB (remaining in cell). Receiver has a cell with 50 CAT coin and 142 CKB (new asset cell, paid by sender).](/assets/images/posts/utxo-transfers/sender-pays.svg)
 
 **Pros:**
 - Most simple and compatible method to implement.
@@ -76,24 +62,7 @@ Sender: [150 CAT coin + 358 CKB]    Receiver: [50 CAT coin + 142 CKB]
 
 The sender pays state rent initially, then the receiver refunds the CKB capacity back to the sender. This requires trust on the part of the sender, and the receiver must actively participate after receiving the asset.
 
-```
-Task: Send 50 DOG coin to receiver.
-
-Initial State:
-Sender: [200 DOG coin + 500 CKB]    Receiver: [300 CKB]
-
-After Transfer:
-Sender: [150 DOG coin + 358 CKB]    Receiver: [50 DOG coin + 142 CKB]
-        (remaining in cell)                   (new asset cell)
-                                              [300 CKB]
-                                              (original cell)
-
-After Refund:
-Sender: [150 DOG coin + 358 CKB]    Receiver: [50 DOG coin + 142 CKB]
-        (original cell)                       (new asset cell)
-        [142 CKB]                             [158 CKB]
-        (new cell for refunded CKB)           (remaining from original)
-```
+![Task: Send 50 DOG coin to receiver. Initial state: Sender has a cell with 200 DOG coin and 500 CKB. Receiver has a cell with 300 CKB. After transfer: Sender has a cell with 150 DOG coin and 358 CKB (remaining in cell). Receiver has a cell with 50 DOG coin and 142 CKB (new asset cell), and a cell with 300 CKB (original cell). After refund: Sender has a cell with 150 DOG coin and 358 CKB (original cell), and a cell with 142 CKB (new cell for refunded CKB). Receiver has a cell with 50 DOG coin and 142 CKB (asset cell), and a cell with 158 CKB (remaining from original).](/assets/images/posts/utxo-transfers/send-and-refund.svg)
 
 **Pros:**
 - Sender does not pay the CKB for the receiver's cell.
@@ -111,24 +80,7 @@ The receiver creates a special cell which unlocks for any user when it detects t
 
 The receiver must create an ACP cell ahead of time to hold the specific asset they want to receive. This only needs to be done once per asset, and then it can receive indefinitely.
 
-```
-Task: Send 50 PIG coin to receiver.
-
-Initial State:
-Sender: [200 PIG coin + 500 CKB]    Receiver: [300 CKB]
-
-After ACP Cell Creation (One-time):
-Sender: [200 PIG coin + 500 CKB]    Receiver: [ACP Cell: 142 CKB]
-        (unchanged)                           (new ACP cell)
-                                              [158 CKB]
-                                              (remaining regular cell)
-
-After Transfer:
-Sender: [150 PIG coin + 500 CKB]    Receiver: [ACP Cell: 50 PIG coin + 142 CKB]
-        (remaining in cell)                   (assets added to ACP cell)
-                                              [158 CKB]
-                                              (remaining regular cell)
-```
+![Task: Send 50 PIG coin to receiver. Initial state: Sender has a cell with 200 PIG coin and 500 CKB. Receiver has a cell with 300 CKB. After ACP cell creation (one time): Sender has a cell with 200 PIG coin and 500 CKB (unchanged). Receiver has an ACP cell with 142 CKB (new, empty ACP cell), and a cell with 158 CKB (remaining regular cell). After transfer: Sender has a cell with 150 PIG coin and 500 CKB (remaining in cell). Receiver has an ACP cell with 50 PIG coin and 142 CKB (assets added to ACP cell), and a cell with 158 CKB (remaining regular cell).](/assets/images/posts/utxo-transfers/anyone-can-pay.svg)
 
 **Pros:**
 - Sender does not pay the CKB for the receiver's cell (after refund).
@@ -150,30 +102,7 @@ Sender: [150 PIG coin + 500 CKB]    Receiver: [ACP Cell: 50 PIG coin + 142 CKB]
 
 Implements a mechanism similar to a bank cheque where the sender creates a special cell that can be "cashed" by the receiver. The receiver must provide their own CKB capacity to claim the asset, and the CKB used for the cheque cell is returned to the sender. If the cheque remains unclaimed after 6 epochs, the sender can withdraw the assets and reclaim the capacity.
 
-```
-Task: Send 50 DUCK coin to receiver.
-
-Initial State:
-Sender: [200 DUCK coin + 500 CKB]    Receiver: [300 CKB]
-
-After Cheque Creation:
-Sender: [150 DUCK coin + 338 CKB]    Receiver: [300 CKB]
-        (remaining in cell)                    (unchanged)
-        [Cheque Cell: 50 DUCK coin + 162 CKB]
-        (new cheque cell)
-
-After Claim:
-Sender: [150 DUCK coin + 338 CKB]    Receiver: [50 DUCK coin + 142 CKB]
-        (original cell)                        (new asset cell)
-        [162 CKB]                              [158 CKB]
-        (returned from cheque)                 (remaining regular cell)
-
-After Withdraw (if unclaimed after 6 epochs):
-Sender: [150 DUCK coin + 338 CKB]    Receiver: [300 CKB]
-        (original cell)                        (unchanged)
-        [50 DUCK coin + 162 CKB]
-        (withdrawn from cheque)
-```
+![Task: Send 50 DUCK coin to receiver. Initial state: Sender has a cell with 200 DUCK coin and 500 CKB. Receiver has a cell with 300 CKB. After cheque creation: Sender has a cell with 150 DUCK coin and 338 CKB (remaining in cell), and a cheque cell with 50 DUCK coin and 162 CKB (waiting for receiver to claim). Receiver has a cell with 300 CKB (unchanged). After claim: Sender has a cell with 150 DUCK coin and 338 CKB (original cell), and a cell with 162 CKB (returned from cheque). Receiver has a cell with 50 DUCK coin and 142 CKB (new asset cell), and a cell with 158 CKB (remaining regular cell). Or instead: withdraw (unclaimed after 6 epochs): Sender has a cell with 150 DUCK coin and 338 CKB (original cell), and a cell with 50 DUCK coin and 162 CKB (withdrawn from cheque). Receiver has a cell with 300 CKB (unchanged).](/assets/images/posts/utxo-transfers/cheque-cell.svg)
 
 **Pros:**
 - Sender does not pay the CKB for the receiver's cell.
@@ -187,10 +116,8 @@ Sender: [150 DUCK coin + 338 CKB]    Receiver: [300 CKB]
 - More complex smart contract logic.
 
 **Resources:**
-- [Cheque Lock RFC](https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0039-cheque-lock/0039-cheque-lock.md) - Official RFC specification for cheque lock.
+- [Cheque Lock RFC](https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0039-cheque/0039-cheque.md) - Official RFC specification for cheque lock, including example transactions.
 - [Cheque Lock Script](https://github.com/nervosnetwork/ckb-cheque-script) - Official cheque script implementation and documentation.
-- [Cheque Cell Tutorial](https://docs.nervos.org/docs/essays/cheque/) - Step-by-step implementation tutorial.
-- [CKB-Cheque Examples](https://github.com/nervosnetwork/ckb-cheque-script/tree/master/examples) - Usage examples and integration guides.
 
 ### CoTA (Compact Token Aggregator) Pattern
 
@@ -213,29 +140,7 @@ The registration process has a one-time fee of 150CKB, which is non-refundable s
 
 The following diagram illustrates how these stages work in practice with specific CKB capacity movements:
 
-```
-Task: Send 1 FISH NFT to receiver.
-
-Initial State:
-Sender: [CoTA Cell: 1 FISH NFT + 150 CKB]    Receiver: [150 CKB]
-        (NFT in CoTA cell; NFT owned by sender)        (regular cell)
-Aggregator: Sender owns 1 FISH NFT. Transfer possible.
-
-After Transfer (Ownership Marked):
-Sender: [CoTA Cell: 1 FISH NFT + 150 CKB]    Receiver: [150 CKB]
-        (NFT unmoved; owned by receiver)               (regular cell)
-Aggregator: Receiver owns 1 FISH NFT. Unclaimed; transfer unavailable.
-
-After Registration (Required for receiver claim; optional):
-Sender: [CoTA Cell: 1 FISH NFT + 150 CKB]    Receiver: [CoTA Cell: 150 CKB]
-        (unchanged)                                    (converted to CoTA cell)
-Aggregator: Receiver owns 1 FISH NFT. Unclaimed; transfer unavailable.
-
-After Claim (Optional):
-Sender: [CoTA Cell: 0 FISH NFT + 150 CKB]    Receiver: [CoTA Cell: 1 FISH NFT + 150 CKB]
-        (NFT moved out of sender's cell)               (NFT moved to receiver's cell)
-Aggregator: Receiver owns 1 FISH NFT. Transfer possible.
-```
+![Task: Send 1 FISH NFT to receiver. Initial state: Sender has a CoTA cell with 1 FISH NFT and 150 CKB (NFT owned by sender). Receiver has a cell with 150 CKB (regular cell). Aggregator: Sender owns 1 FISH NFT. Can transfer. After transfer (ownership marked): Sender has a CoTA cell with 1 FISH NFT and 150 CKB (NFT unmoved; owned by receiver). Receiver has a cell with 150 CKB (regular cell). Aggregator: Receiver owns 1 FISH NFT. Unclaimed; cannot transfer. After registration (optional; needed to claim): Sender has a CoTA cell with 1 FISH NFT and 150 CKB (unchanged). Receiver has a CoTA cell with 150 CKB (converted to CoTA cell). Aggregator: Receiver owns 1 FISH NFT. Unclaimed; cannot transfer. After claim (optional): Sender has a CoTA cell with 0 FISH NFT and 150 CKB (NFT moved out). Receiver has a CoTA cell with 1 FISH NFT and 150 CKB (NFT moved in). Aggregator: Receiver owns 1 FISH NFT. Can transfer.](/assets/images/posts/utxo-transfers/cota.svg)
 
 **Pros:**
 - Sender does not pay the CKB for the receiver's CoTA cell.
@@ -263,31 +168,7 @@ In addition to increasing throughput to a single address by allowing parallel de
 
 The relay cells are serviced by a decentralized network of fulfillment bots that monitor deposits and deliver tokens to their final destinations. These bots compete to process transfers, earning small fees for providing this collection and delivery service. This creates a permissionless marketplace where anyone can operate a fulfillment bot, ensuring system resilience without single points of failure while creating earning opportunities for operators providing fulfillment services.
 
-```
-Task: Send 50 BIRD coin to receiver (via relay cells).
-
-Initial State:
-Sender: [200 BIRD coin + 500 CKB]    Receiver: [ACP Cell: 142 CKB]
-        (sender's cell)                       (empty ACP cell)
-Relay Pool: [Relay Cell 1: 142 CKB]
-            [Relay Cell 2: 142 CKB] 
-            [Relay Cell 3: 142 CKB]
-            (multiple relay cells available)
-
-After Deposit to Relay:
-Sender: [150 BIRD coin + 500 CKB]    Receiver: [ACP Cell: 142 CKB]
-        (remaining in cell)                   (unchanged)
-Relay Pool: [Relay Cell 1: 50 BIRD coin + 142 CKB]
-            [Relay Cell 2: 142 CKB]           (tokens stored with target)
-            [Relay Cell 3: 142 CKB]
-            
-After Service Collection:
-Sender: [150 BIRD coin + 500 CKB]    Receiver: [ACP Cell: 50 BIRD coin + 142 CKB]
-        (unchanged)                           (tokens delivered by service)
-Relay Pool: [Relay Cell 1: 142 CKB]
-            [Relay Cell 2: 142 CKB]          (relay cell cleared)
-            [Relay Cell 3: 142 CKB]
-```
+![Task: Send 50 BIRD coin to receiver. Initial state: Sender has a cell with 200 BIRD coin and 500 CKB. Receiver has an ACP cell with 142 CKB (empty ACP cell). Relay pool has relay cell 1 with 142 CKB, relay cell 2 with 142 CKB, relay cell 3 with 142 CKB. After deposit to relay: Sender has a cell with 150 BIRD coin and 500 CKB (remaining in cell). Receiver has an ACP cell with 142 CKB (unchanged). Relay pool has relay cell 1 with 50 BIRD coin and 142 CKB (stored with target), relay cell 2 with 142 CKB, relay cell 3 with 142 CKB. After service collection: Sender has a cell with 150 BIRD coin and 500 CKB (unchanged). Receiver has an ACP cell with 50 BIRD coin and 142 CKB (delivered by service). Relay pool has relay cell 1 with 142 CKB (cleared), relay cell 2 with 142 CKB, relay cell 3 with 142 CKB.](/assets/images/posts/utxo-transfers/public-relay-cells.svg)
 
 **Pros:**
 - Sender does not pay the CKB for the receiver's cell.
@@ -330,35 +211,7 @@ The registration process requires 150CKB to create a Fractal cell, which is refu
 
 The following diagram illustrates how these stages work in practice with specific CKB capacity movements:
 
-```
-Task: Send 75 WOLF coin to receiver.
-
-Initial State:
-Sender: [Fractal Cell: 75 WOLF coin + 150 CKB]    Receiver: [150 CKB]
-        (assets in Fractal cell; owned by sender)          (regular cell)
-Aggregator: Sender owns 75 WOLF coin. Transfer possible.
-
-After Transfer to Harbor:
-Sender: [Fractal Cell: 0 WOLF coin + 150 CKB]    Receiver: [150 CKB]
-        (assets moved to Harbor; owned by receiver)        (regular cell)
-Harbor: [Harbor Cell: 75 WOLF coin + 150 CKB]
-        (assets stored; owned by receiver)
-Aggregator: Receiver owns 75 WOLF coin. In Harbor; transfer possible.
-
-After Registration (Required for receiver claim; optional):
-Sender: [Fractal Cell: 0 WOLF coin + 150 CKB]    Receiver: [Fractal Cell: 150 CKB]
-        (unchanged)                                        (converted to Fractal cell)
-Harbor: [Harbor Cell: 75 WOLF coin + 150 CKB]
-        (assets stored; owned by receiver)
-Aggregator: Receiver owns 75 WOLF coin. In Harbor; transfer possible.
-
-After Claim (Optional):
-Sender: [Fractal Cell: 0 WOLF coin + 150 CKB]    Receiver: [Fractal Cell: 75 WOLF coin + 150 CKB]
-        (unchanged)                                        (assets moved to receiver's cell)
-Harbor: [Harbor Cell: 150 CKB]
-        (assets in harbor cleared after claim)
-Aggregator: Receiver owns 75 WOLF coin. Transfer possible.
-```
+![Task: Send 75 WOLF coin to receiver. Initial state: Sender has a Fractal cell with 75 WOLF coin and 150 CKB (owned by sender). Receiver has a cell with 150 CKB (regular cell). Harbor has a Harbor cell with 150 CKB (open for public use). Aggregator: Sender owns 75 WOLF coin. Can transfer. After transfer to Harbor: Sender has a Fractal cell with 0 WOLF coin and 150 CKB (assets moved to Harbor). Receiver has a cell with 150 CKB (regular cell). Harbor has a Harbor cell with 75 WOLF coin and 150 CKB (stored; owned by receiver). Aggregator: Receiver owns 75 WOLF coin. In Harbor; can transfer. After registration (optional; needed to claim): Sender has a Fractal cell with 0 WOLF coin and 150 CKB (unchanged). Receiver has a Fractal cell with 150 CKB (converted to Fractal cell). Harbor has a Harbor cell with 75 WOLF coin and 150 CKB (stored; owned by receiver). Aggregator: Receiver owns 75 WOLF coin. In Harbor; can transfer. After claim (optional): Sender has a Fractal cell with 0 WOLF coin and 150 CKB (unchanged). Receiver has a Fractal cell with 75 WOLF coin and 150 CKB (assets moved from Harbor). Harbor has a Harbor cell with 150 CKB (cleared after claim). Aggregator: Receiver owns 75 WOLF coin. Can transfer.](/assets/images/posts/utxo-transfers/harbor.svg)
 
 **Pros:**
 - Sender does not pay the CKB for the receiver's cell.
