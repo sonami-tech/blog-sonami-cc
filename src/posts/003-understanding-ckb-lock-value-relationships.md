@@ -26,40 +26,7 @@ In CKB smart contract development, it is important to understand how different l
 
 Here's how all lock-related values connect in CKB at a high level:
 
-<style>
-.diagram-box { background-color: #1a1a1a; border: 1px solid #333333; border-radius: 0.5rem; padding: 1.5rem; margin: 1.5rem 0; font-family: 'Courier New', monospace; font-size: 0.9rem; line-height: 1.8; }
-.diagram-line { display: flex; align-items: center; margin-bottom: 0.5rem; }
-.value { color: #4fc3f7; font-weight: 600; display: inline-block; width: 110px; text-align: left; }
-.transform { color: #ffa726; font-style: italic; display: inline-block; width: 260px; text-align: center; margin: 0; }
-.result { color: #66bb6a; font-weight: 600; display: inline-block; width: 110px; text-align: right; }
-.arrow { color: #666666; margin: 0 12px; }
-.legend-value { color: #4fc3f7; font-weight: 600; }
-.legend-transform { color: #ffa726; font-style: italic; }
-.legend-result { color: #66bb6a; font-weight: 600; }
-</style>
-
-<div class="diagram-box">
-<div class="diagram-line">
-<span class="value">Private Key</span><span class="arrow">→</span><span class="transform">secp256k1 elliptic curve</span><span class="arrow">→</span><span class="result">Public Key</span>
-</div>
-<div class="diagram-line">
-<span class="value">Public Key</span><span class="arrow">→</span><span class="transform">blake160 (ckbhash + truncate)</span><span class="arrow">→</span><span class="result">Lock Arg</span>
-</div>
-<div class="diagram-line">
-<span class="value">Lock Arg</span><span class="arrow">→</span><span class="transform">add code_hash + hash_type</span><span class="arrow">→</span><span class="result">Lock Script</span>
-</div>
-<div class="diagram-line">
-<span class="value">Lock Script</span><span class="arrow">→</span><span class="transform">ckbhash (molecule serialized)</span><span class="arrow">→</span><span class="result">Lock Hash</span>
-</div>
-<div class="diagram-line">
-<span class="value">Lock Script</span><span class="arrow">→</span><span class="transform">bech32m encoding</span><span class="arrow">→</span><span class="result">Address</span>
-</div>
-<div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #333;">
-<div class="diagram-line">
-<span class="legend-value">Starting Value</span><span class="arrow">→</span><span class="legend-transform">Transformation</span><span class="arrow">→</span><span class="legend-result">Resulting Value</span>
-</div>
-</div>
-</div>
+![A private key (32 bytes, secret) makes a public key (33 bytes) with the secp256k1 curve. Blake160, the first 20 bytes of ckbhash, turns the public key into a lock arg (20 bytes). Adding code_hash and hash_type to the lock arg makes a lock script. The lock script splits two ways. Ckbhash of its molecule bytes gives a lock hash (32 bytes), which is one-way. Bech32m encoding gives an address, which decodes back to the lock script.](/assets/images/posts/lock-value-relationships/derivation-chain.svg)
 
 ## Understanding Each Value
 Below we will explain each of the values and their relationships with each other in more detail. On CKB you can use any cryptographic algorithm you want, but most wallets rely on `secp256k1` because that is what is used for the fallback lock `secp256k1-blake160-sighash-all`. Our descriptions and examples will all assume this lock.

@@ -34,6 +34,8 @@ Within the libraries you will find a function called "**ckbhash**". This is the 
 
 Blake2b-256 is always used for the ckbhash function. However, you will see some places that reference "blake160". This is still blake2b-256, but the hash hash been truncated to the first 20 byptes (160 bits).
 
+![Ckbhash always outputs 32 bytes. Blake160 keeps the first 20 bytes and drops the last 12. Example: the ckbhash of a public key is c8328aabcd9b9e8e64fbc566c4385c3bdeb219d7c82c5c82651aa688cf6dee26. The first 20 bytes, c8328aabcd9b9e8e64fbc566c4385c3bdeb219d7, become the lock arg.](/assets/images/posts/ckbhash/blake160-truncation.svg)
+
 The ckbhash function automatically applies the "ckb-default-hash" personalization, so you never need to manually configure the blake2b parameters when using library functions.
 
 ## Common Uses in CKB
@@ -52,10 +54,10 @@ The ckbhash function is used throughout CKB for:
 Converts an secp256k1 public key into the required arg for the commonly used secp256k1_blake160_sighash_all lock, which is used in most wallets.
 
 ```javascript
-import { Secp256k1Signer } from "@ckb-ccc/secp256k1";
+import { SignerCkbPrivateKey, ccc } from "@ckb-ccc/core";
 
-const signer = new Secp256k1Signer(privateKey);
-const lockArg = await signer.getRecommendedLockScriptArgs();  // Internally: ckbhash(publicKey).slice(0, 20)
+const signer = new SignerCkbPrivateKey(new ccc.ClientPublicTestnet(), privateKey);
+const lockArg = (await signer.getAddressObjSecp256k1()).script.args;  // Internally: ckbhash(publicKey).slice(0, 20)
 ```
 
 ### 2. Script Hash Calculation
@@ -93,7 +95,7 @@ Computes the complete transaction hash including all witness data, which is used
 import { Transaction } from "@ckb-ccc/core";
 
 const tx = new Transaction(/* ... */);
-const witnessHash = tx.hashWithWitness();  // Internally: ckbhash(molecule_encode(full_transaction))
+const witnessHash = tx.hashFull();  // Internally: ckbhash(molecule_encode(full_transaction))
 ```
 
 ### 5. Cell Data Hashing
@@ -101,9 +103,9 @@ const witnessHash = tx.hashWithWitness();  // Internally: ckbhash(molecule_encod
 Generates a hash of cell data content, which is used by type scripts for data integrity verification and locating cells.
 
 ```javascript
-import { ckbHasher } from "@ckb-ccc/core";
+import { HasherCkb } from "@ckb-ccc/core";
 
-const hasher = ckbHasher();
+const hasher = new HasherCkb();
 hasher.update(cellData);
 const dataHash = hasher.digest();  // Internally: ckbhash(cellData)
 ```
@@ -123,14 +125,14 @@ const signature = await signer.signTransaction(tx);  // Internally: sign(ckbhash
 This example demonstrates the complete workflow from private key to script hash, showing how ckbhash is used at multiple stages: first to generate the blake160 lock arg from a public key, then to create a unique script identifier.
 
 ```javascript
-import { Script } from "@ckb-ccc/core";
-import { Secp256k1Signer } from "@ckb-ccc/secp256k1";
+import { Script, SignerCkbPrivateKey, ccc } from "@ckb-ccc/core";
 
 // Create signer from private key
-const signer = new Secp256k1Signer("0xd00c06bfd800d27397002dca6fb0993d5ba6399b4238b2f29ee9deb97593d2bc");
+const client = new ccc.ClientPublicTestnet();
+const signer = new SignerCkbPrivateKey(client, "0xd00c06bfd800d27397002dca6fb0993d5ba6399b4238b2f29ee9deb97593d2bc");
 
 // Get blake160 lock arg
-const lockArg = await signer.getRecommendedLockScriptArgs();
+const lockArg = (await signer.getAddressObjSecp256k1()).script.args;
 
 // Create lock script
 const lockScript = new Script(
