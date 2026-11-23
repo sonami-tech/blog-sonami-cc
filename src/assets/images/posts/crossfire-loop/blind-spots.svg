@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 268" role="img" aria-labelledby="title desc">
-  <title id="title">Different models, different blind spots</title>
+  <title id="title">Different Models, Different Blind Spots</title>
   <desc id="desc">Six bugs in one change. Model A catches bugs 1, 2, and 4. Model B catches bugs 2, 3, and 5. Model C catches bugs 1, 4, and 5. Together they catch five of the six. Bug 6 gets past all three.</desc>
   <style>
     text { font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; }
@@ -61,7 +61,7 @@
 
   <!-- Key. -->
   <circle fill="#475569" cx="30" cy="240" r="7"/>
-  <text class="note" x="44" y="245">caught</text>
+  <text class="note" x="44" y="245">Caught</text>
   <circle class="miss" cx="110" cy="240" r="6"/>
-  <text class="note" x="124" y="245">missed</text>
+  <text class="note" x="124" y="245">Missed</text>
 </svg>

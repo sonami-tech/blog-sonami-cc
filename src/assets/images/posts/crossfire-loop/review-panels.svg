@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 290" role="img" aria-labelledby="title desc">
-  <title id="title">Review panels</title>
+  <title id="title">Review Panels</title>
   <desc id="desc">Three panels. The Astra Panel has three seats: Claude Opus at high effort, GPT Astra at low effort, and Grok at high effort. The Fable Panel has three seats: Claude Fable at low effort, GPT Sol at high effort, and Grok at high effort. The Hard Problems panel has all five seats: Claude Opus, GPT Sol, and Grok at high effort, plus Claude Fable and GPT Astra at low effort. Claude Fable and GPT Astra are the premium models.</desc>
   <style>
     text { font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; }
