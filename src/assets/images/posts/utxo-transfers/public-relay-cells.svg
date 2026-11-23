@@ -1,24 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 807" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 829" role="img" aria-labelledby="title desc">
   <title id="title">Public Relay Cells pattern</title>
-  <desc id="desc">Task: Send 50 BIRD coin to receiver. Initial state: Sender has a cell with 200 BIRD coin and 500 CKB. Receiver has an ACP cell with 142 CKB (empty ACP cell). Relay pool has relay cell 1 with 142 CKB, relay cell 2 with 142 CKB, relay cell 3 with 142 CKB. After deposit to relay: Sender has a cell with 150 BIRD coin and 500 CKB (remaining in cell). Receiver has an ACP cell with 142 CKB (unchanged). Relay pool has relay cell 1 with 50 BIRD coin and 142 CKB (stored with target), relay cell 2 with 142 CKB, relay cell 3 with 142 CKB. After service collection: Sender has a cell with 150 BIRD coin and 500 CKB (unchanged). Receiver has an ACP cell with 50 BIRD coin and 142 CKB (delivered by service). Relay pool has relay cell 1 with 142 CKB (cleared), relay cell 2 with 142 CKB, relay cell 3 with 142 CKB.</desc>
+  <desc id="desc">Task: Send 50 BIRD coin to receiver. Initial state: Sender has a cell with 200 BIRD coin and 500 CKB. Receiver has an ACP cell with 142 CKB (empty). Relay pool: Anyone can deposit to any relay cell. Service bots deliver. relay cell 1 with 142 CKB, relay cell 2 with 142 CKB, relay cell 3 with 142 CKB. After deposit to relay: Sender has a cell with 150 BIRD coin and 500 CKB (remaining in cell). Receiver has an ACP cell with 142 CKB (unchanged). Relay pool: relay cell 1 with 50 BIRD coin and 142 CKB (target: receiver), relay cell 2 with 142 CKB, relay cell 3 with 142 CKB. After a service bot delivers: Sender has a cell with 150 BIRD coin and 500 CKB (unchanged). Receiver has an ACP cell with 50 BIRD coin and 142 CKB (delivered by service bot). Relay pool: relay cell 1 with 142 CKB (empty again), relay cell 2 with 142 CKB, relay cell 3 with 142 CKB.</desc>
   <style>
     text { font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; }
     .task { font-size: 17px; font-weight: 700; fill: #0f172a; }
     .col { font-size: 12px; font-weight: 700; fill: #64748b; letter-spacing: 0.08em; }
     .stage { font-size: 15px; font-weight: 700; fill: #334155; }
+    .fork { font-size: 13px; font-style: italic; fill: #64748b; }
     .rule { stroke: #e2e8f0; stroke-width: 1.5; }
     .same { fill: #fff; stroke: #e2e8f0; stroke-width: 1.5; }
     .hot { fill: #f0f9ff; stroke: #0284c7; stroke-width: 2; }
+    .special { fill: #fffbeb; }
+    .special.same { stroke: #fcd34d; }
     .empty { fill: none; stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .spent { fill: none; stroke: #d97706; stroke-width: 1.5; stroke-dasharray: 6 4; }
     .kind { font-size: 11px; font-weight: 700; fill: #0369a1; letter-spacing: 0.06em; }
+    .skind { font-size: 11px; font-weight: 700; fill: #b45309; letter-spacing: 0.06em; }
     .amt { font-size: 14px; font-weight: 700; }
     .tok { fill: #7c3aed; } .ckb { fill: #334155; } .plus { fill: #94a3b8; font-weight: 400; }
+    .rule-text { font-size: 12.5px; fill: #78350f; }
     .note { font-size: 12.5px; fill: #64748b; }
+    .spenttext { font-size: 12.5px; font-weight: 600; fill: #b45309; }
     .agg { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1; }
     .aggtext { font-size: 12.5px; fill: #334155; }
   </style>
 
-  <rect width="520" height="807" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="520" height="829" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
 
   <text class="task" x="20" y="36">Task: Send 50 BIRD coin to receiver</text>
   <text class="col" x="20" y="66">SENDER</text>
@@ -32,96 +39,99 @@
     <text class="amt" x="34" y="136"><tspan class="tok">200 BIRD coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">500 CKB</tspan></text>
   </g>
   <g>
-    <rect class="same" x="268" y="110" width="232" height="74" rx="10"/>
-    <text class="kind" x="282" y="132">ACP CELL</text>
+    <rect class="special same" x="268" y="110" width="232" height="74" rx="10"/>
+    <text class="skind" x="282" y="132">ACP CELL</text>
     <text class="amt" x="282" y="153"><tspan class="ckb">142 CKB</tspan></text>
-    <text class="note" x="282" y="171">empty ACP cell</text>
+    <text class="note" x="282" y="171">empty</text>
   </g>
-  <text class="col" x="20" y="207">RELAY POOL</text>
+  <text class="col" x="20" y="205">RELAY POOL</text>
+  <text class="note" x="20" y="223">Anyone can deposit to any relay cell. Service bots deliver.</text>
   <g>
-    <rect class="same" x="20" y="214" width="154.66666666666666" height="56" rx="10"/>
-    <text class="kind" x="34" y="236">RELAY CELL 1</text>
-    <text class="amt" x="34" y="257"><tspan class="ckb">142 CKB</tspan></text>
-  </g>
-  <g>
-    <rect class="same" x="182.66666666666666" y="214" width="154.66666666666666" height="56" rx="10"/>
-    <text class="kind" x="196.66666666666666" y="236">RELAY CELL 2</text>
-    <text class="amt" x="196.66666666666666" y="257"><tspan class="ckb">142 CKB</tspan></text>
+    <rect class="special same" x="20" y="232" width="154.66666666666666" height="56" rx="10"/>
+    <text class="skind" x="34" y="254">RELAY CELL 1</text>
+    <text class="amt" x="34" y="275"><tspan class="ckb">142 CKB</tspan></text>
   </g>
   <g>
-    <rect class="same" x="345.3333333333333" y="214" width="154.66666666666666" height="56" rx="10"/>
-    <text class="kind" x="359.3333333333333" y="236">RELAY CELL 3</text>
-    <text class="amt" x="359.3333333333333" y="257"><tspan class="ckb">142 CKB</tspan></text>
+    <rect class="special same" x="182.66666666666666" y="232" width="154.66666666666666" height="56" rx="10"/>
+    <text class="skind" x="196.66666666666666" y="254">RELAY CELL 2</text>
+    <text class="amt" x="196.66666666666666" y="275"><tspan class="ckb">142 CKB</tspan></text>
+  </g>
+  <g>
+    <rect class="special same" x="345.3333333333333" y="232" width="154.66666666666666" height="56" rx="10"/>
+    <text class="skind" x="359.3333333333333" y="254">RELAY CELL 3</text>
+    <text class="amt" x="359.3333333333333" y="275"><tspan class="ckb">142 CKB</tspan></text>
   </g>
 
   <!-- After deposit to relay -->
-  <text class="stage" x="20" y="307">After deposit to relay</text>
-  <path class="rule" d="M20,316 L500,316"/>
+  <text class="stage" x="20" y="329">After deposit to relay</text>
+  <path class="rule" d="M20,338 L500,338"/>
   <g>
-    <rect class="hot" x="20" y="326" width="232" height="57" rx="10"/>
-    <text class="amt" x="34" y="352"><tspan class="tok">150 BIRD coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">500 CKB</tspan></text>
-    <text class="note" x="34" y="370">remaining in cell</text>
+    <rect class="hot" x="20" y="348" width="232" height="57" rx="10"/>
+    <text class="amt" x="34" y="374"><tspan class="tok">150 BIRD coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">500 CKB</tspan></text>
+    <text class="note" x="34" y="392">remaining in cell</text>
   </g>
   <g>
-    <rect class="same" x="268" y="326" width="232" height="74" rx="10"/>
-    <text class="kind" x="282" y="348">ACP CELL</text>
-    <text class="amt" x="282" y="369"><tspan class="ckb">142 CKB</tspan></text>
-    <text class="note" x="282" y="387">unchanged</text>
+    <rect class="special same" x="268" y="348" width="232" height="74" rx="10"/>
+    <text class="skind" x="282" y="370">ACP CELL</text>
+    <text class="amt" x="282" y="391"><tspan class="ckb">142 CKB</tspan></text>
+    <text class="note" x="282" y="409">unchanged</text>
   </g>
-  <text class="col" x="20" y="423">RELAY POOL</text>
+  <text class="col" x="20" y="443">RELAY POOL</text>
   <g>
-    <rect class="hot" x="20" y="430" width="154.66666666666666" height="93" rx="10"/>
-    <text class="kind" x="34" y="452">RELAY CELL 1</text>
-    <text class="amt" x="34" y="473"><tspan class="tok">50 BIRD coin</tspan></text>
-    <text class="amt" x="34" y="492"><tspan class="ckb">142 CKB</tspan></text>
-    <text class="note" x="34" y="510">stored with target</text>
-  </g>
-  <g>
-    <rect class="same" x="182.66666666666666" y="430" width="154.66666666666666" height="56" rx="10"/>
-    <text class="kind" x="196.66666666666666" y="452">RELAY CELL 2</text>
-    <text class="amt" x="196.66666666666666" y="473"><tspan class="ckb">142 CKB</tspan></text>
+    <rect class="special hot" x="20" y="450" width="154.66666666666666" height="93" rx="10"/>
+    <text class="skind" x="34" y="472">RELAY CELL 1</text>
+    <text class="amt" x="34" y="493"><tspan class="tok">50 BIRD coin</tspan></text>
+    <text class="amt" x="34" y="512"><tspan class="ckb">142 CKB</tspan></text>
+    <text class="note" x="34" y="530">target: receiver</text>
   </g>
   <g>
-    <rect class="same" x="345.3333333333333" y="430" width="154.66666666666666" height="56" rx="10"/>
-    <text class="kind" x="359.3333333333333" y="452">RELAY CELL 3</text>
-    <text class="amt" x="359.3333333333333" y="473"><tspan class="ckb">142 CKB</tspan></text>
+    <rect class="special same" x="182.66666666666666" y="450" width="154.66666666666666" height="56" rx="10"/>
+    <text class="skind" x="196.66666666666666" y="472">RELAY CELL 2</text>
+    <text class="amt" x="196.66666666666666" y="493"><tspan class="ckb">142 CKB</tspan></text>
+  </g>
+  <g>
+    <rect class="special same" x="345.3333333333333" y="450" width="154.66666666666666" height="56" rx="10"/>
+    <text class="skind" x="359.3333333333333" y="472">RELAY CELL 3</text>
+    <text class="amt" x="359.3333333333333" y="493"><tspan class="ckb">142 CKB</tspan></text>
   </g>
 
-  <!-- After service collection -->
-  <text class="stage" x="20" y="560">After service collection</text>
-  <path class="rule" d="M20,569 L500,569"/>
+  <!-- After a service bot delivers -->
+  <text class="stage" x="20" y="584">After a service bot delivers</text>
+  <path class="rule" d="M20,593 L500,593"/>
   <g>
-    <rect class="same" x="20" y="579" width="232" height="57" rx="10"/>
-    <text class="amt" x="34" y="605"><tspan class="tok">150 BIRD coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">500 CKB</tspan></text>
-    <text class="note" x="34" y="623">unchanged</text>
+    <rect class="same" x="20" y="603" width="232" height="57" rx="10"/>
+    <text class="amt" x="34" y="629"><tspan class="tok">150 BIRD coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">500 CKB</tspan></text>
+    <text class="note" x="34" y="647">unchanged</text>
   </g>
   <g>
-    <rect class="hot" x="268" y="579" width="232" height="74" rx="10"/>
-    <text class="kind" x="282" y="601">ACP CELL</text>
-    <text class="amt" x="282" y="622"><tspan class="tok">50 BIRD coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">142 CKB</tspan></text>
-    <text class="note" x="282" y="640">delivered by service</text>
+    <rect class="special hot" x="268" y="603" width="232" height="74" rx="10"/>
+    <text class="skind" x="282" y="625">ACP CELL</text>
+    <text class="amt" x="282" y="646"><tspan class="tok">50 BIRD coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">142 CKB</tspan></text>
+    <text class="note" x="282" y="664">delivered by service bot</text>
   </g>
-  <text class="col" x="20" y="676">RELAY POOL</text>
+  <text class="col" x="20" y="698">RELAY POOL</text>
   <g>
-    <rect class="hot" x="20" y="683" width="154.66666666666666" height="74" rx="10"/>
-    <text class="kind" x="34" y="705">RELAY CELL 1</text>
-    <text class="amt" x="34" y="726"><tspan class="ckb">142 CKB</tspan></text>
-    <text class="note" x="34" y="744">cleared</text>
-  </g>
-  <g>
-    <rect class="same" x="182.66666666666666" y="683" width="154.66666666666666" height="56" rx="10"/>
-    <text class="kind" x="196.66666666666666" y="705">RELAY CELL 2</text>
-    <text class="amt" x="196.66666666666666" y="726"><tspan class="ckb">142 CKB</tspan></text>
+    <rect class="special hot" x="20" y="705" width="154.66666666666666" height="74" rx="10"/>
+    <text class="skind" x="34" y="727">RELAY CELL 1</text>
+    <text class="amt" x="34" y="748"><tspan class="ckb">142 CKB</tspan></text>
+    <text class="note" x="34" y="766">empty again</text>
   </g>
   <g>
-    <rect class="same" x="345.3333333333333" y="683" width="154.66666666666666" height="56" rx="10"/>
-    <text class="kind" x="359.3333333333333" y="705">RELAY CELL 3</text>
-    <text class="amt" x="359.3333333333333" y="726"><tspan class="ckb">142 CKB</tspan></text>
+    <rect class="special same" x="182.66666666666666" y="705" width="154.66666666666666" height="56" rx="10"/>
+    <text class="skind" x="196.66666666666666" y="727">RELAY CELL 2</text>
+    <text class="amt" x="196.66666666666666" y="748"><tspan class="ckb">142 CKB</tspan></text>
+  </g>
+  <g>
+    <rect class="special same" x="345.3333333333333" y="705" width="154.66666666666666" height="56" rx="10"/>
+    <text class="skind" x="359.3333333333333" y="727">RELAY CELL 3</text>
+    <text class="amt" x="359.3333333333333" y="748"><tspan class="ckb">142 CKB</tspan></text>
   </g>
 
   <!-- Legend. -->
-  <rect class="hot" x="20" y="775" width="18" height="14" rx="4"/>
-  <text class="note" x="46" y="787">New or changed in this step</text>
-  <rect class="same" x="248" y="775" width="18" height="14" rx="4"/>
-  <text class="note" x="274" y="787">Unchanged</text>
+  <rect class="hot" x="20" y="797" width="18" height="14" rx="4"/>
+  <text class="note" x="46" y="809">New or changed</text>
+  <rect class="same" x="166" y="797" width="18" height="14" rx="4"/>
+  <text class="note" x="192" y="809">Unchanged</text>
+  <rect class="special same" x="277" y="797" width="18" height="14" rx="4"/>
+  <text class="note" x="303" y="809">Relay or ACP cell</text>
 </svg>

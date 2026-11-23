@@ -1,24 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 555" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 583" role="img" aria-labelledby="title desc">
   <title id="title">Send and Refund pattern</title>
-  <desc id="desc">Task: Send 50 DOG coin to receiver. Initial state: Sender has a cell with 200 DOG coin and 500 CKB. Receiver has a cell with 300 CKB. After transfer: Sender has a cell with 150 DOG coin and 358 CKB (remaining in cell). Receiver has a cell with 50 DOG coin and 142 CKB (new asset cell), and a cell with 300 CKB (original cell). After refund: Sender has a cell with 150 DOG coin and 358 CKB (original cell), and a cell with 142 CKB (new cell for refunded CKB). Receiver has a cell with 50 DOG coin and 142 CKB (asset cell), and a cell with 158 CKB (remaining from original).</desc>
+  <desc id="desc">Task: Send 50 DOG coin to receiver. Initial state: Sender has a cell with 200 DOG coin and 500 CKB. Receiver has a cell with 300 CKB. After transfer: Sender has a cell with 150 DOG coin and 358 CKB (remaining in cell). Receiver has a cell with 50 DOG coin and 142 CKB (new asset cell, paid by sender), and a cell with 300 CKB (original cell). The sender now trusts the receiver to pay back 142 CKB. After refund (receiver chooses to pay back): Sender has a cell with 150 DOG coin and 358 CKB (unchanged), and a cell with 142 CKB (refund from receiver). Receiver has a cell with 50 DOG coin and 142 CKB (asset cell), and a cell with 158 CKB (change from the 300 CKB cell).</desc>
   <style>
     text { font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; }
     .task { font-size: 17px; font-weight: 700; fill: #0f172a; }
     .col { font-size: 12px; font-weight: 700; fill: #64748b; letter-spacing: 0.08em; }
     .stage { font-size: 15px; font-weight: 700; fill: #334155; }
+    .fork { font-size: 13px; font-style: italic; fill: #64748b; }
     .rule { stroke: #e2e8f0; stroke-width: 1.5; }
     .same { fill: #fff; stroke: #e2e8f0; stroke-width: 1.5; }
     .hot { fill: #f0f9ff; stroke: #0284c7; stroke-width: 2; }
+    .special { fill: #fffbeb; }
+    .special.same { stroke: #fcd34d; }
     .empty { fill: none; stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .spent { fill: none; stroke: #d97706; stroke-width: 1.5; stroke-dasharray: 6 4; }
     .kind { font-size: 11px; font-weight: 700; fill: #0369a1; letter-spacing: 0.06em; }
+    .skind { font-size: 11px; font-weight: 700; fill: #b45309; letter-spacing: 0.06em; }
     .amt { font-size: 14px; font-weight: 700; }
     .tok { fill: #7c3aed; } .ckb { fill: #334155; } .plus { fill: #94a3b8; font-weight: 400; }
+    .rule-text { font-size: 12.5px; fill: #78350f; }
     .note { font-size: 12.5px; fill: #64748b; }
+    .spenttext { font-size: 12.5px; font-weight: 600; fill: #b45309; }
     .agg { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1; }
     .aggtext { font-size: 12.5px; fill: #334155; }
   </style>
 
-  <rect width="520" height="555" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="520" height="583" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
 
   <text class="task" x="20" y="36">Task: Send 50 DOG coin to receiver</text>
   <text class="col" x="20" y="66">SENDER</text>
@@ -37,51 +44,52 @@
   </g>
 
   <!-- After transfer -->
-  <text class="stage" x="20" y="186">After transfer</text>
-  <path class="rule" d="M20,195 L500,195"/>
+  <text class="stage" x="20" y="190">After transfer</text>
+  <path class="rule" d="M20,199 L500,199"/>
   <g>
-    <rect class="hot" x="20" y="205" width="232" height="57" rx="10"/>
-    <text class="amt" x="34" y="231"><tspan class="tok">150 DOG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">358 CKB</tspan></text>
-    <text class="note" x="34" y="249">remaining in cell</text>
+    <rect class="hot" x="20" y="209" width="232" height="57" rx="10"/>
+    <text class="amt" x="34" y="235"><tspan class="tok">150 DOG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">358 CKB</tspan></text>
+    <text class="note" x="34" y="253">remaining in cell</text>
   </g>
   <g>
-    <rect class="hot" x="268" y="205" width="232" height="57" rx="10"/>
-    <text class="amt" x="282" y="231"><tspan class="tok">50 DOG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">142 CKB</tspan></text>
-    <text class="note" x="282" y="249">new asset cell</text>
+    <rect class="hot" x="268" y="209" width="232" height="57" rx="10"/>
+    <text class="amt" x="282" y="235"><tspan class="tok">50 DOG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">142 CKB</tspan></text>
+    <text class="note" x="282" y="253">new asset cell, paid by sender</text>
   </g>
   <g>
-    <rect class="same" x="268" y="270" width="232" height="57" rx="10"/>
-    <text class="amt" x="282" y="296"><tspan class="ckb">300 CKB</tspan></text>
-    <text class="note" x="282" y="314">original cell</text>
+    <rect class="same" x="268" y="274" width="232" height="57" rx="10"/>
+    <text class="amt" x="282" y="300"><tspan class="ckb">300 CKB</tspan></text>
+    <text class="note" x="282" y="318">original cell</text>
   </g>
+  <text class="fork" x="20" y="363">The sender now trusts the receiver to pay back 142 CKB.</text>
 
-  <!-- After refund -->
-  <text class="stage" x="20" y="364">After refund</text>
-  <path class="rule" d="M20,373 L500,373"/>
+  <!-- After refund (receiver chooses to pay back) -->
+  <text class="stage" x="20" y="392">After refund (receiver chooses to pay back)</text>
+  <path class="rule" d="M20,401 L500,401"/>
   <g>
-    <rect class="same" x="20" y="383" width="232" height="57" rx="10"/>
-    <text class="amt" x="34" y="409"><tspan class="tok">150 DOG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">358 CKB</tspan></text>
-    <text class="note" x="34" y="427">original cell</text>
+    <rect class="same" x="20" y="411" width="232" height="57" rx="10"/>
+    <text class="amt" x="34" y="437"><tspan class="tok">150 DOG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">358 CKB</tspan></text>
+    <text class="note" x="34" y="455">unchanged</text>
   </g>
   <g>
-    <rect class="hot" x="20" y="448" width="232" height="57" rx="10"/>
-    <text class="amt" x="34" y="474"><tspan class="ckb">142 CKB</tspan></text>
-    <text class="note" x="34" y="492">new cell for refunded CKB</text>
+    <rect class="hot" x="20" y="476" width="232" height="57" rx="10"/>
+    <text class="amt" x="34" y="502"><tspan class="ckb">142 CKB</tspan></text>
+    <text class="note" x="34" y="520">refund from receiver</text>
   </g>
   <g>
-    <rect class="same" x="268" y="383" width="232" height="57" rx="10"/>
-    <text class="amt" x="282" y="409"><tspan class="tok">50 DOG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">142 CKB</tspan></text>
-    <text class="note" x="282" y="427">asset cell</text>
+    <rect class="same" x="268" y="411" width="232" height="57" rx="10"/>
+    <text class="amt" x="282" y="437"><tspan class="tok">50 DOG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">142 CKB</tspan></text>
+    <text class="note" x="282" y="455">asset cell</text>
   </g>
   <g>
-    <rect class="hot" x="268" y="448" width="232" height="57" rx="10"/>
-    <text class="amt" x="282" y="474"><tspan class="ckb">158 CKB</tspan></text>
-    <text class="note" x="282" y="492">remaining from original</text>
+    <rect class="hot" x="268" y="476" width="232" height="57" rx="10"/>
+    <text class="amt" x="282" y="502"><tspan class="ckb">158 CKB</tspan></text>
+    <text class="note" x="282" y="520">change from the 300 CKB cell</text>
   </g>
 
   <!-- Legend. -->
-  <rect class="hot" x="20" y="523" width="18" height="14" rx="4"/>
-  <text class="note" x="46" y="535">New or changed in this step</text>
-  <rect class="same" x="248" y="523" width="18" height="14" rx="4"/>
-  <text class="note" x="274" y="535">Unchanged</text>
+  <rect class="hot" x="20" y="551" width="18" height="14" rx="4"/>
+  <text class="note" x="46" y="563">New or changed</text>
+  <rect class="same" x="166" y="551" width="18" height="14" rx="4"/>
+  <text class="note" x="192" y="563">Unchanged</text>
 </svg>
