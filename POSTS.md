@@ -130,3 +130,4 @@ id: "ckb-xxx"
 - Keep paragraphs concise and readable.
 - End with actionable conclusions.
 - Place images in `/assets/images/posts/[id]/` folder.
+- Follow the text casing and punctuation rule in `AGENTS.md`. It covers body text, tables, alt text, and text inside images.

@@ -85,6 +85,17 @@ When testing the website:
 - See `POSTS.md` for detailed post creation guidelines, including the template at `src/posts/000-template.md`.
 - Code blocks in Markdown will have syntax highlighting.
 
+## Text Casing and Punctuation
+This rule applies to all post content: body text, lists, tables, alt text, and every piece of text inside images and diagrams.
+
+- Every piece of text is either a Title Case label or a complete sentence.
+- Use Title Case with no ending period for titles and labels: headings, diagram titles, stage names, column headers, cell labels, legend entries, and short table values. Examples: "Initial State", "After Transfer", "New or Changed", "Not Transferable".
+- Write everything else as a complete sentence with a capital first letter and ending punctuation. Examples: diagram notes, captions, and table notes.
+- A short lowercase fragment is acceptable only when it needs no punctuation at all. If it needs a comma, semicolon, or other mark, rewrite it as a sentence.
+- Stay consistent within a group. If one note in a diagram or table column is a sentence, make all of them sentences.
+- Wrong: "new asset cell, paid by sender". Right: "The sender paid for this cell."
+- Wrong: "Task: Send 50 CAT coin to receiver". Right: "Task: Send 50 CAT Coin to the Receiver".
+
 ## Styling Approach
 - Use Tailwind utility classes for all styling.
 - Avoid custom CSS unless absolutely necessary.
