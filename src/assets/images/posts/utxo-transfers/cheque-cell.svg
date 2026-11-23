@@ -1,107 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 750" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 906" role="img" aria-labelledby="title desc">
   <title id="title">Cheque Cell pattern</title>
-  <desc id="desc">Task: Send 50 DUCK coin to receiver. Initial state: Sender has a cell with 200 DUCK coin and 500 CKB. Receiver has a cell with 300 CKB. After cheque creation: Sender has a cell with 150 DUCK coin and 338 CKB (remaining in cell), and a cheque cell with 50 DUCK coin and 162 CKB (waiting for receiver to claim). Receiver has a cell with 300 CKB (unchanged). After claim: Sender has a cell with 150 DUCK coin and 338 CKB (original cell), and a cell with 162 CKB (returned from cheque). Receiver has a cell with 50 DUCK coin and 142 CKB (new asset cell), and a cell with 158 CKB (remaining regular cell). Or instead: withdraw (unclaimed after 6 epochs): Sender has a cell with 150 DUCK coin and 338 CKB (original cell), and a cell with 50 DUCK coin and 162 CKB (withdrawn from cheque). Receiver has a cell with 300 CKB (unchanged).</desc>
+  <desc id="desc">Task: Send 50 DUCK coin to receiver. Initial state: Sender has a cell with 200 DUCK coin and 500 CKB. Receiver has a cell with 300 CKB. After cheque creation: Sender keeps a cell with 150 DUCK coin and 338 CKB. A new cheque cell holds 50 DUCK coin and 162 CKB. The cheque lock lets the receiver claim at any time, and lets the sender withdraw only after 6 epochs, about 24 hours. Receiver is unchanged. Then one of two outcomes happens. Outcome A, receiver claims: the cheque cell is spent. The coins go to the receiver and the 162 CKB go back to the sender. Sender has 150 DUCK coin and 338 CKB, plus a new cell with 162 CKB. Receiver has a new asset cell with 50 DUCK coin and 142 CKB, plus a change cell with 158 CKB. Outcome B, no claim after 6 epochs, sender withdraws: the cheque cell is spent and everything goes back to the sender. Sender has 150 DUCK coin and 338 CKB, plus a regular cell with 50 DUCK coin and 162 CKB that the sender controls again. Receiver is unchanged with 300 CKB.</desc>
   <style>
     text { font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; }
     .task { font-size: 17px; font-weight: 700; fill: #0f172a; }
     .col { font-size: 12px; font-weight: 700; fill: #64748b; letter-spacing: 0.08em; }
     .stage { font-size: 15px; font-weight: 700; fill: #334155; }
+    .fork { font-size: 13px; font-style: italic; fill: #64748b; }
     .rule { stroke: #e2e8f0; stroke-width: 1.5; }
     .same { fill: #fff; stroke: #e2e8f0; stroke-width: 1.5; }
     .hot { fill: #f0f9ff; stroke: #0284c7; stroke-width: 2; }
-    .empty { fill: none; stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .cheque { fill: #fffbeb; stroke: #d97706; stroke-width: 2; }
+    .spent { fill: none; stroke: #d97706; stroke-width: 1.5; stroke-dasharray: 6 4; }
     .kind { font-size: 11px; font-weight: 700; fill: #0369a1; letter-spacing: 0.06em; }
+    .chequekind { font-size: 11px; font-weight: 700; fill: #b45309; letter-spacing: 0.06em; }
     .amt { font-size: 14px; font-weight: 700; }
     .tok { fill: #7c3aed; } .ckb { fill: #334155; } .plus { fill: #94a3b8; font-weight: 400; }
     .note { font-size: 12.5px; fill: #64748b; }
-    .agg { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1; }
-    .aggtext { font-size: 12.5px; fill: #334155; }
+    .lockrule { font-size: 12.5px; fill: #78350f; }
+    .spenttext { font-size: 12.5px; font-weight: 600; fill: #b45309; }
   </style>
 
-  <rect width="520" height="750" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="520" height="906" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
 
   <text class="task" x="20" y="36">Task: Send 50 DUCK coin to receiver</text>
   <text class="col" x="20" y="66">SENDER</text>
   <text class="col" x="268" y="66">RECEIVER</text>
 
-  <!-- Initial state -->
-  <text class="stage" x="20" y="91">Initial state</text>
-  <path class="rule" d="M20,100 L500,100"/>
-  <g>
-    <rect class="same" x="20" y="110" width="232" height="39" rx="10"/>
-    <text class="amt" x="34" y="136"><tspan class="tok">200 DUCK coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">500 CKB</tspan></text>
-  </g>
-  <g>
-    <rect class="same" x="268" y="110" width="232" height="39" rx="10"/>
-    <text class="amt" x="282" y="136"><tspan class="ckb">300 CKB</tspan></text>
-  </g>
+  <!-- Initial state. -->
+  <text class="stage" x="20" y="95">Initial state</text>
+  <path class="rule" d="M20,104 L500,104"/>
+  <rect class="same" x="20" y="114" width="232" height="40" rx="10"/>
+  <text class="amt" x="34" y="139"><tspan class="tok">200 DUCK coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">500 CKB</tspan></text>
+  <rect class="same" x="268" y="114" width="232" height="40" rx="10"/>
+  <text class="amt" x="282" y="139"><tspan class="ckb">300 CKB</tspan></text>
 
-  <!-- After cheque creation -->
-  <text class="stage" x="20" y="186">After cheque creation</text>
-  <path class="rule" d="M20,195 L500,195"/>
-  <g>
-    <rect class="hot" x="20" y="205" width="232" height="57" rx="10"/>
-    <text class="amt" x="34" y="231"><tspan class="tok">150 DUCK coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">338 CKB</tspan></text>
-    <text class="note" x="34" y="249">remaining in cell</text>
-  </g>
-  <g>
-    <rect class="hot" x="20" y="270" width="232" height="74" rx="10"/>
-    <text class="kind" x="34" y="292">CHEQUE CELL</text>
-    <text class="amt" x="34" y="313"><tspan class="tok">50 DUCK coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">162 CKB</tspan></text>
-    <text class="note" x="34" y="331">waiting for receiver to claim</text>
-  </g>
-  <g>
-    <rect class="same" x="268" y="205" width="232" height="57" rx="10"/>
-    <text class="amt" x="282" y="231"><tspan class="ckb">300 CKB</tspan></text>
-    <text class="note" x="282" y="249">unchanged</text>
-  </g>
+  <!-- After cheque creation. The cheque cell spans both columns: neither side fully owns it. -->
+  <text class="stage" x="20" y="190">After cheque creation</text>
+  <path class="rule" d="M20,199 L500,199"/>
+  <rect class="hot" x="20" y="209" width="232" height="58" rx="10"/>
+  <text class="amt" x="34" y="232"><tspan class="tok">150 DUCK coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">338 CKB</tspan></text>
+  <text class="note" x="34" y="253">remaining in cell</text>
+  <rect class="same" x="268" y="209" width="232" height="58" rx="10"/>
+  <text class="amt" x="282" y="232"><tspan class="ckb">300 CKB</tspan></text>
+  <text class="note" x="282" y="253">unchanged</text>
 
-  <!-- After claim -->
-  <text class="stage" x="20" y="381">After claim</text>
-  <path class="rule" d="M20,390 L500,390"/>
-  <g>
-    <rect class="same" x="20" y="400" width="232" height="57" rx="10"/>
-    <text class="amt" x="34" y="426"><tspan class="tok">150 DUCK coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">338 CKB</tspan></text>
-    <text class="note" x="34" y="444">original cell</text>
-  </g>
-  <g>
-    <rect class="hot" x="20" y="465" width="232" height="57" rx="10"/>
-    <text class="amt" x="34" y="491"><tspan class="ckb">162 CKB</tspan></text>
-    <text class="note" x="34" y="509">returned from cheque</text>
-  </g>
-  <g>
-    <rect class="hot" x="268" y="400" width="232" height="57" rx="10"/>
-    <text class="amt" x="282" y="426"><tspan class="tok">50 DUCK coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">142 CKB</tspan></text>
-    <text class="note" x="282" y="444">new asset cell</text>
-  </g>
-  <g>
-    <rect class="hot" x="268" y="465" width="232" height="57" rx="10"/>
-    <text class="amt" x="282" y="491"><tspan class="ckb">158 CKB</tspan></text>
-    <text class="note" x="282" y="509">remaining regular cell</text>
-  </g>
+  <rect class="cheque" x="20" y="277" width="480" height="104" rx="10"/>
+  <text class="chequekind" x="34" y="299">CHEQUE CELL (CHEQUE LOCK)</text>
+  <text class="amt" x="34" y="321"><tspan class="tok">50 DUCK coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">162 CKB</tspan></text>
+  <text class="lockrule" x="34" y="345"><tspan font-weight="700">Receiver:</tspan> can claim at any time.</text>
+  <text class="lockrule" x="34" y="366"><tspan font-weight="700">Sender:</tspan> can withdraw only after 6 epochs (about 24 hours).</text>
 
-  <!-- Or instead: withdraw (unclaimed after 6 epochs) -->
-  <text class="stage" x="20" y="559">Or instead: withdraw (unclaimed after 6 epochs)</text>
-  <path class="rule" d="M20,568 L500,568"/>
-  <g>
-    <rect class="same" x="20" y="578" width="232" height="57" rx="10"/>
-    <text class="amt" x="34" y="604"><tspan class="tok">150 DUCK coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">338 CKB</tspan></text>
-    <text class="note" x="34" y="622">original cell</text>
-  </g>
-  <g>
-    <rect class="hot" x="20" y="643" width="232" height="57" rx="10"/>
-    <text class="amt" x="34" y="669"><tspan class="tok">50 DUCK coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">162 CKB</tspan></text>
-    <text class="note" x="34" y="687">withdrawn from cheque</text>
-  </g>
-  <g>
-    <rect class="same" x="268" y="578" width="232" height="57" rx="10"/>
-    <text class="amt" x="282" y="604"><tspan class="ckb">300 CKB</tspan></text>
-    <text class="note" x="282" y="622">unchanged</text>
-  </g>
+  <text class="fork" x="20" y="410">Then one of two outcomes happens:</text>
+
+  <!-- Outcome A: receiver claims. -->
+  <text class="stage" x="20" y="438">Outcome A: receiver claims</text>
+  <path class="rule" d="M20,447 L500,447"/>
+  <rect class="spent" x="20" y="457" width="480" height="34" rx="10"/>
+  <text class="spenttext" x="34" y="479">Cheque cell spent: coins go to receiver, 162 CKB to sender.</text>
+  <rect class="same" x="20" y="501" width="232" height="58" rx="10"/>
+  <text class="amt" x="34" y="524"><tspan class="tok">150 DUCK coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">338 CKB</tspan></text>
+  <text class="note" x="34" y="545">unchanged</text>
+  <rect class="hot" x="20" y="567" width="232" height="58" rx="10"/>
+  <text class="amt" x="34" y="590"><tspan class="ckb">162 CKB</tspan></text>
+  <text class="note" x="34" y="611">returned from cheque</text>
+  <rect class="hot" x="268" y="501" width="232" height="58" rx="10"/>
+  <text class="amt" x="282" y="524"><tspan class="tok">50 DUCK coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">142 CKB</tspan></text>
+  <text class="note" x="282" y="545">new asset cell</text>
+  <rect class="hot" x="268" y="567" width="232" height="58" rx="10"/>
+  <text class="amt" x="282" y="590"><tspan class="ckb">158 CKB</tspan></text>
+  <text class="note" x="282" y="611">change from the 300 CKB cell</text>
+
+  <!-- Outcome B: no claim, sender withdraws. -->
+  <text class="stage" x="20" y="661">Outcome B: no claim after 6 epochs</text>
+  <path class="rule" d="M20,670 L500,670"/>
+  <rect class="spent" x="20" y="680" width="480" height="34" rx="10"/>
+  <text class="spenttext" x="34" y="702">Cheque cell spent: sender withdraws everything.</text>
+  <rect class="same" x="20" y="724" width="232" height="58" rx="10"/>
+  <text class="amt" x="34" y="747"><tspan class="tok">150 DUCK coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">338 CKB</tspan></text>
+  <text class="note" x="34" y="768">unchanged</text>
+  <rect class="hot" x="20" y="790" width="232" height="76" rx="10"/>
+  <text class="kind" x="34" y="812">REGULAR CELL</text>
+  <text class="amt" x="34" y="834"><tspan class="tok">50 DUCK coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">162 CKB</tspan></text>
+  <text class="note" x="34" y="855">sender controls it again</text>
+  <rect class="same" x="268" y="724" width="232" height="58" rx="10"/>
+  <text class="amt" x="282" y="747"><tspan class="ckb">300 CKB</tspan></text>
+  <text class="note" x="282" y="768">unchanged</text>
 
   <!-- Legend. -->
-  <rect class="hot" x="20" y="718" width="18" height="14" rx="4"/>
-  <text class="note" x="46" y="730">New or changed in this step</text>
-  <rect class="same" x="248" y="718" width="18" height="14" rx="4"/>
-  <text class="note" x="274" y="730">Unchanged</text>
+  <rect class="hot" x="20" y="878" width="18" height="14" rx="4"/>
+  <text class="note" x="46" y="890">New or changed</text>
+  <rect class="cheque" x="164" y="878" width="18" height="14" rx="4"/>
+  <text class="note" x="190" y="890">Cheque cell</text>
+  <rect class="spent" x="288" y="878" width="18" height="14" rx="4"/>
+  <text class="note" x="314" y="890">Spent</text>
 </svg>
