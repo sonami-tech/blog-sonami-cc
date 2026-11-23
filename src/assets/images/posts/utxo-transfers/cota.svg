@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 866" role="img" aria-labelledby="title desc">
   <title id="title">CoTA (Compact Token Aggregator) pattern</title>
-  <desc id="desc">Task: Send 1 FISH NFT to receiver. Initial state: Sender has a CoTA cell with 150 CKB (Holds 1 FISH NFT). Receiver has a cell with 150 CKB (regular cell). Aggregator: Sender owns 1 FISH NFT. Can transfer. After transfer (ownership marked): Sender has a CoTA cell with 150 CKB (Sent 1 FISH NFT to receiver; record stays here as proof). Receiver has a cell with 150 CKB (regular cell; no CKB needed to receive). Aggregator: Receiver owns 1 FISH NFT. Unclaimed; cannot transfer. After registration (optional; needed to claim): Sender has a CoTA cell with 150 CKB (Sent 1 FISH NFT to receiver; unchanged). Receiver has a CoTA cell with 150 CKB (converted to CoTA cell). Aggregator: Receiver owns 1 FISH NFT. Unclaimed; cannot transfer. After claim (optional): Sender has a CoTA cell with 150 CKB (Sent 1 FISH NFT to receiver; unchanged; read as proof). Receiver has a CoTA cell with 150 CKB (Holds 1 FISH NFT; claimed with sender's proof). Aggregator: Receiver owns 1 FISH NFT. Can transfer.</desc>
+  <desc id="desc">Task: Send 1 FISH NFT to receiver. Initial state: Sender has a CoTA cell with 150 CKB (Holds 1 FISH NFT). Receiver has a regular cell with 150 CKB. Aggregator: Sender owns 1 FISH NFT. Can transfer. After transfer (ownership marked): Sender has a CoTA cell with 150 CKB (Sent 1 FISH NFT to receiver; record stays here as proof). Receiver has a regular cell with 150 CKB (no CKB needed to receive). Aggregator: Receiver owns 1 FISH NFT. Unclaimed; cannot transfer. After registration (optional; needed to claim): Sender has a CoTA cell with 150 CKB (Sent 1 FISH NFT to receiver; unchanged). Receiver has a CoTA cell with 150 CKB (converted to CoTA cell). Aggregator: Receiver owns 1 FISH NFT. Unclaimed; cannot transfer. After claim (optional): Sender has a CoTA cell with 150 CKB (Sent 1 FISH NFT to receiver; unchanged; read as proof). Receiver has a CoTA cell with 150 CKB (Holds 1 FISH NFT; claimed with sender's proof). Aggregator: Receiver owns 1 FISH NFT. Can transfer.</desc>
   <style>
     text { font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; }
     .task { font-size: 17px; font-weight: 700; fill: #0f172a; }
@@ -14,7 +14,7 @@
     .special.same { stroke: #fcd34d; }
     .empty { fill: none; stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 5 4; }
     .spent { fill: none; stroke: #d97706; stroke-width: 1.5; stroke-dasharray: 6 4; }
-    .kind { font-size: 11px; font-weight: 700; fill: #0369a1; letter-spacing: 0.06em; }
+    .kind { font-size: 11px; font-weight: 700; fill: #64748b; letter-spacing: 0.06em; }
     .skind { font-size: 11px; font-weight: 700; fill: #b45309; letter-spacing: 0.06em; }
     .amt { font-size: 14px; font-weight: 700; }
     .tok { fill: #7c3aed; } .ckb { fill: #334155; } .plus { fill: #94a3b8; font-weight: 400; }
@@ -41,9 +41,9 @@
     <text class="rule-text" x="34" y="175">Holds <tspan class="tok" font-weight="700">1 FISH NFT</tspan></text>
   </g>
   <g>
-    <rect class="same" x="268" y="110" width="232" height="57" rx="10"/>
-    <text class="amt" x="282" y="136"><tspan class="ckb">150 CKB</tspan></text>
-    <text class="note" x="282" y="154">regular cell</text>
+    <rect class="same" x="268" y="110" width="232" height="78" rx="10"/>
+    <text class="kind" x="282" y="132">REGULAR CELL</text>
+    <text class="amt" x="282" y="153"><tspan class="ckb">150 CKB</tspan></text>
   </g>
   <rect class="agg" x="20" y="198" width="480" height="30" rx="8"/>
   <text class="aggtext" x="32" y="218"><tspan font-weight="700">Aggregator:</tspan> Sender owns 1 FISH NFT. Can transfer.</text>
@@ -59,10 +59,10 @@
     <text class="note" x="34" y="371">record stays here as proof</text>
   </g>
   <g>
-    <rect class="same" x="268" y="288" width="232" height="75" rx="10"/>
-    <text class="amt" x="282" y="314"><tspan class="ckb">150 CKB</tspan></text>
-    <text class="note" x="282" y="332">regular cell;</text>
-    <text class="note" x="282" y="350">no CKB needed to receive</text>
+    <rect class="same" x="268" y="288" width="232" height="96" rx="10"/>
+    <text class="kind" x="282" y="310">REGULAR CELL</text>
+    <text class="amt" x="282" y="331"><tspan class="ckb">150 CKB</tspan></text>
+    <text class="note" x="282" y="349">no CKB needed to receive</text>
   </g>
   <rect class="agg" x="20" y="394" width="480" height="30" rx="8"/>
   <text class="aggtext" x="32" y="414"><tspan font-weight="700">Aggregator:</tspan> Receiver owns 1 FISH NFT. Unclaimed; cannot transfer.</text>
@@ -78,7 +78,7 @@
     <text class="note" x="34" y="567">unchanged</text>
   </g>
   <g>
-    <rect class="special hot" x="268" y="484" width="232" height="74" rx="10"/>
+    <rect class="special hot" x="268" y="484" width="232" height="96" rx="10"/>
     <text class="skind" x="282" y="506">COTA CELL</text>
     <text class="amt" x="282" y="527"><tspan class="ckb">150 CKB</tspan></text>
     <text class="note" x="282" y="545">converted to CoTA cell</text>

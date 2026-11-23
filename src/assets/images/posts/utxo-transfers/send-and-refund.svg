@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 583" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 668" role="img" aria-labelledby="title desc">
   <title id="title">Send and Refund pattern</title>
-  <desc id="desc">Task: Send 50 DOG coin to receiver. Initial state: Sender has a cell with 200 DOG coin and 500 CKB. Receiver has a cell with 300 CKB. After transfer: Sender has a cell with 150 DOG coin and 358 CKB (remaining in cell). Receiver has a cell with 50 DOG coin and 142 CKB (new asset cell, paid by sender), and a cell with 300 CKB (original cell). The sender now trusts the receiver to pay back 142 CKB. After refund (receiver chooses to pay back): Sender has a cell with 150 DOG coin and 358 CKB (unchanged), and a cell with 142 CKB (refund from receiver). Receiver has a cell with 50 DOG coin and 142 CKB (asset cell), and a cell with 158 CKB (change from the 300 CKB cell).</desc>
+  <desc id="desc">Task: Send 50 DOG coin to receiver. Initial state: Sender has a regular cell with 200 DOG coin and 500 CKB. Receiver has a regular cell with 300 CKB. After transfer: Sender has a regular cell with 150 DOG coin and 358 CKB (remaining in cell). Receiver has a regular cell with 50 DOG coin and 142 CKB (new asset cell, paid by sender), and a regular cell with 300 CKB (original cell). The sender now trusts the receiver to pay back 142 CKB. After refund (receiver chooses to pay back): Sender has a regular cell with 150 DOG coin and 358 CKB (unchanged), and a regular cell with 142 CKB (refund from receiver). Receiver has a regular cell with 50 DOG coin and 142 CKB (asset cell), and a regular cell with 158 CKB (change from the 300 CKB cell).</desc>
   <style>
     text { font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; }
     .task { font-size: 17px; font-weight: 700; fill: #0f172a; }
@@ -14,7 +14,7 @@
     .special.same { stroke: #fcd34d; }
     .empty { fill: none; stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 5 4; }
     .spent { fill: none; stroke: #d97706; stroke-width: 1.5; stroke-dasharray: 6 4; }
-    .kind { font-size: 11px; font-weight: 700; fill: #0369a1; letter-spacing: 0.06em; }
+    .kind { font-size: 11px; font-weight: 700; fill: #64748b; letter-spacing: 0.06em; }
     .skind { font-size: 11px; font-weight: 700; fill: #b45309; letter-spacing: 0.06em; }
     .amt { font-size: 14px; font-weight: 700; }
     .tok { fill: #7c3aed; } .ckb { fill: #334155; } .plus { fill: #94a3b8; font-weight: 400; }
@@ -25,7 +25,7 @@
     .aggtext { font-size: 12.5px; fill: #334155; }
   </style>
 
-  <rect width="520" height="583" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="520" height="668" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
 
   <text class="task" x="20" y="36">Task: Send 50 DOG coin to receiver</text>
   <text class="col" x="20" y="66">SENDER</text>
@@ -35,61 +35,70 @@
   <text class="stage" x="20" y="91">Initial state</text>
   <path class="rule" d="M20,100 L500,100"/>
   <g>
-    <rect class="same" x="20" y="110" width="232" height="39" rx="10"/>
-    <text class="amt" x="34" y="136"><tspan class="tok">200 DOG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">500 CKB</tspan></text>
+    <rect class="same" x="20" y="110" width="232" height="56" rx="10"/>
+    <text class="kind" x="34" y="132">REGULAR CELL</text>
+    <text class="amt" x="34" y="153"><tspan class="tok">200 DOG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">500 CKB</tspan></text>
   </g>
   <g>
-    <rect class="same" x="268" y="110" width="232" height="39" rx="10"/>
-    <text class="amt" x="282" y="136"><tspan class="ckb">300 CKB</tspan></text>
+    <rect class="same" x="268" y="110" width="232" height="56" rx="10"/>
+    <text class="kind" x="282" y="132">REGULAR CELL</text>
+    <text class="amt" x="282" y="153"><tspan class="ckb">300 CKB</tspan></text>
   </g>
 
   <!-- After transfer -->
-  <text class="stage" x="20" y="190">After transfer</text>
-  <path class="rule" d="M20,199 L500,199"/>
+  <text class="stage" x="20" y="207">After transfer</text>
+  <path class="rule" d="M20,216 L500,216"/>
   <g>
-    <rect class="hot" x="20" y="209" width="232" height="57" rx="10"/>
-    <text class="amt" x="34" y="235"><tspan class="tok">150 DOG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">358 CKB</tspan></text>
-    <text class="note" x="34" y="253">remaining in cell</text>
+    <rect class="hot" x="20" y="226" width="232" height="74" rx="10"/>
+    <text class="kind" x="34" y="248">REGULAR CELL</text>
+    <text class="amt" x="34" y="269"><tspan class="tok">150 DOG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">358 CKB</tspan></text>
+    <text class="note" x="34" y="287">remaining in cell</text>
   </g>
   <g>
-    <rect class="hot" x="268" y="209" width="232" height="57" rx="10"/>
-    <text class="amt" x="282" y="235"><tspan class="tok">50 DOG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">142 CKB</tspan></text>
-    <text class="note" x="282" y="253">new asset cell, paid by sender</text>
+    <rect class="hot" x="268" y="226" width="232" height="74" rx="10"/>
+    <text class="kind" x="282" y="248">REGULAR CELL</text>
+    <text class="amt" x="282" y="269"><tspan class="tok">50 DOG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">142 CKB</tspan></text>
+    <text class="note" x="282" y="287">new asset cell, paid by sender</text>
   </g>
   <g>
-    <rect class="same" x="268" y="274" width="232" height="57" rx="10"/>
-    <text class="amt" x="282" y="300"><tspan class="ckb">300 CKB</tspan></text>
-    <text class="note" x="282" y="318">original cell</text>
+    <rect class="same" x="268" y="308" width="232" height="74" rx="10"/>
+    <text class="kind" x="282" y="330">REGULAR CELL</text>
+    <text class="amt" x="282" y="351"><tspan class="ckb">300 CKB</tspan></text>
+    <text class="note" x="282" y="369">original cell</text>
   </g>
-  <text class="fork" x="20" y="363">The sender now trusts the receiver to pay back 142 CKB.</text>
+  <text class="fork" x="20" y="414">The sender now trusts the receiver to pay back 142 CKB.</text>
 
   <!-- After refund (receiver chooses to pay back) -->
-  <text class="stage" x="20" y="392">After refund (receiver chooses to pay back)</text>
-  <path class="rule" d="M20,401 L500,401"/>
+  <text class="stage" x="20" y="443">After refund (receiver chooses to pay back)</text>
+  <path class="rule" d="M20,452 L500,452"/>
   <g>
-    <rect class="same" x="20" y="411" width="232" height="57" rx="10"/>
-    <text class="amt" x="34" y="437"><tspan class="tok">150 DOG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">358 CKB</tspan></text>
-    <text class="note" x="34" y="455">unchanged</text>
+    <rect class="same" x="20" y="462" width="232" height="74" rx="10"/>
+    <text class="kind" x="34" y="484">REGULAR CELL</text>
+    <text class="amt" x="34" y="505"><tspan class="tok">150 DOG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">358 CKB</tspan></text>
+    <text class="note" x="34" y="523">unchanged</text>
   </g>
   <g>
-    <rect class="hot" x="20" y="476" width="232" height="57" rx="10"/>
-    <text class="amt" x="34" y="502"><tspan class="ckb">142 CKB</tspan></text>
-    <text class="note" x="34" y="520">refund from receiver</text>
+    <rect class="same" x="268" y="462" width="232" height="74" rx="10"/>
+    <text class="kind" x="282" y="484">REGULAR CELL</text>
+    <text class="amt" x="282" y="505"><tspan class="tok">50 DOG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">142 CKB</tspan></text>
+    <text class="note" x="282" y="523">asset cell</text>
   </g>
   <g>
-    <rect class="same" x="268" y="411" width="232" height="57" rx="10"/>
-    <text class="amt" x="282" y="437"><tspan class="tok">50 DOG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">142 CKB</tspan></text>
-    <text class="note" x="282" y="455">asset cell</text>
+    <rect class="hot" x="20" y="544" width="232" height="74" rx="10"/>
+    <text class="kind" x="34" y="566">REGULAR CELL</text>
+    <text class="amt" x="34" y="587"><tspan class="ckb">142 CKB</tspan></text>
+    <text class="note" x="34" y="605">refund from receiver</text>
   </g>
   <g>
-    <rect class="hot" x="268" y="476" width="232" height="57" rx="10"/>
-    <text class="amt" x="282" y="502"><tspan class="ckb">158 CKB</tspan></text>
-    <text class="note" x="282" y="520">change from the 300 CKB cell</text>
+    <rect class="hot" x="268" y="544" width="232" height="74" rx="10"/>
+    <text class="kind" x="282" y="566">REGULAR CELL</text>
+    <text class="amt" x="282" y="587"><tspan class="ckb">158 CKB</tspan></text>
+    <text class="note" x="282" y="605">change from the 300 CKB cell</text>
   </g>
 
   <!-- Legend. -->
-  <rect class="hot" x="20" y="551" width="18" height="14" rx="4"/>
-  <text class="note" x="46" y="563">New or changed</text>
-  <rect class="same" x="166" y="551" width="18" height="14" rx="4"/>
-  <text class="note" x="192" y="563">Unchanged</text>
+  <rect class="hot" x="20" y="636" width="18" height="14" rx="4"/>
+  <text class="note" x="46" y="648">New or changed</text>
+  <rect class="same" x="166" y="636" width="18" height="14" rx="4"/>
+  <text class="note" x="192" y="648">Unchanged</text>
 </svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 1398" role="img" aria-labelledby="title desc">
   <title id="title">Harbor pattern (Fractal standard)</title>
-  <desc id="desc">Task: Send 75 WOLF coin to receiver. Initial state: Sender has a Fractal cell with 150 CKB (Holds 75 WOLF coin). Receiver has a cell with 150 CKB (regular cell). Harbor: a Harbor cell with 150 CKB (Cell owner: Harbor operator.; Assets inside: none yet.; Anyone can park assets here for a small fee.). Aggregator: Sender owns 75 WOLF coin. Can transfer. After transfer to Harbor: Sender has a Fractal cell with 150 CKB (Holds 0 WOLF coin; assets moved to Harbor). Receiver has a cell with 150 CKB (regular cell; no CKB needed to receive). Harbor: a Harbor cell with 150 CKB (Cell owner: Harbor operator.; Assets inside: 75 WOLF coin, owned by receiver.). Aggregator: Receiver owns 75 WOLF coin. In Harbor; can transfer. After registration (optional; needed to claim): Sender has a Fractal cell with 150 CKB (Holds 0 WOLF coin; unchanged). Receiver has a Fractal cell with 150 CKB (Holds 0 WOLF coin; converted to Fractal cell). Harbor: a Harbor cell with 150 CKB (Cell owner: Harbor operator.; Assets inside: 75 WOLF coin, owned by receiver.; unchanged). Aggregator: Receiver owns 75 WOLF coin. In Harbor; can transfer. After claim (optional): Sender has a Fractal cell with 150 CKB (Holds 0 WOLF coin; unchanged). Receiver has a Fractal cell with 150 CKB (Holds 75 WOLF coin; assets moved from Harbor). Harbor: a Harbor cell with 150 CKB (Cell owner: Harbor operator.; Assets inside: none.). Aggregator: Receiver owns 75 WOLF coin. Can transfer.</desc>
+  <desc id="desc">Task: Send 75 WOLF coin to receiver. Initial state: Sender has a Fractal cell with 150 CKB (Holds 75 WOLF coin). Receiver has a regular cell with 150 CKB. Harbor: a Harbor cell with 150 CKB (Cell owner: Harbor operator.; Assets inside: none yet.; Anyone can park assets here for a small fee.). Aggregator: Sender owns 75 WOLF coin. Can transfer. After transfer to Harbor: Sender has a Fractal cell with 150 CKB (Holds 0 WOLF coin; assets moved to Harbor). Receiver has a regular cell with 150 CKB (no CKB needed to receive). Harbor: a Harbor cell with 150 CKB (Cell owner: Harbor operator.; Assets inside: 75 WOLF coin, owned by receiver.). Aggregator: Receiver owns 75 WOLF coin. In Harbor; can transfer. After registration (optional; needed to claim): Sender has a Fractal cell with 150 CKB (Holds 0 WOLF coin; unchanged). Receiver has a Fractal cell with 150 CKB (Holds 0 WOLF coin; converted to Fractal cell). Harbor: a Harbor cell with 150 CKB (Cell owner: Harbor operator.; Assets inside: 75 WOLF coin, owned by receiver.; unchanged). Aggregator: Receiver owns 75 WOLF coin. In Harbor; can transfer. After claim (optional): Sender has a Fractal cell with 150 CKB (Holds 0 WOLF coin; unchanged). Receiver has a Fractal cell with 150 CKB (Holds 75 WOLF coin; assets moved from Harbor). Harbor: a Harbor cell with 150 CKB (Cell owner: Harbor operator.; Assets inside: none.). Aggregator: Receiver owns 75 WOLF coin. Can transfer.</desc>
   <style>
     text { font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; }
     .task { font-size: 17px; font-weight: 700; fill: #0f172a; }
@@ -14,7 +14,7 @@
     .special.same { stroke: #fcd34d; }
     .empty { fill: none; stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 5 4; }
     .spent { fill: none; stroke: #d97706; stroke-width: 1.5; stroke-dasharray: 6 4; }
-    .kind { font-size: 11px; font-weight: 700; fill: #0369a1; letter-spacing: 0.06em; }
+    .kind { font-size: 11px; font-weight: 700; fill: #64748b; letter-spacing: 0.06em; }
     .skind { font-size: 11px; font-weight: 700; fill: #b45309; letter-spacing: 0.06em; }
     .amt { font-size: 14px; font-weight: 700; }
     .tok { fill: #7c3aed; } .ckb { fill: #334155; } .plus { fill: #94a3b8; font-weight: 400; }
@@ -41,9 +41,9 @@
     <text class="rule-text" x="34" y="175">Holds <tspan class="tok" font-weight="700">75 WOLF coin</tspan></text>
   </g>
   <g>
-    <rect class="same" x="268" y="110" width="232" height="57" rx="10"/>
-    <text class="amt" x="282" y="136"><tspan class="ckb">150 CKB</tspan></text>
-    <text class="note" x="282" y="154">regular cell</text>
+    <rect class="same" x="268" y="110" width="232" height="78" rx="10"/>
+    <text class="kind" x="282" y="132">REGULAR CELL</text>
+    <text class="amt" x="282" y="153"><tspan class="ckb">150 CKB</tspan></text>
   </g>
   <text class="col" x="20" y="209">HARBOR</text>
   <g>
@@ -68,10 +68,10 @@
     <text class="note" x="34" y="513">assets moved to Harbor</text>
   </g>
   <g>
-    <rect class="same" x="268" y="430" width="232" height="75" rx="10"/>
-    <text class="amt" x="282" y="456"><tspan class="ckb">150 CKB</tspan></text>
-    <text class="note" x="282" y="474">regular cell;</text>
-    <text class="note" x="282" y="492">no CKB needed to receive</text>
+    <rect class="same" x="268" y="430" width="232" height="96" rx="10"/>
+    <text class="kind" x="282" y="452">REGULAR CELL</text>
+    <text class="amt" x="282" y="473"><tspan class="ckb">150 CKB</tspan></text>
+    <text class="note" x="282" y="491">no CKB needed to receive</text>
   </g>
   <text class="col" x="20" y="547">HARBOR</text>
   <g>
