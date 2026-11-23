@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 654" role="img" aria-labelledby="title desc">
+  <title id="title">The Crossfire Loop</title>
+  <desc id="desc">One model builds. Models from three companies review the change on their own. They look for bugs, scope creep, and over-engineering. Then the same models attack each other's findings, and two of five findings fall. One judge model asks of each remaining issue: is it real, is it in scope, and is the fix over-engineered? Then it rules fix, reject, or defer. Fixes go back to the implementer and the loop repeats. When nothing serious is left, the work goes to human review.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; }
+    .card { fill: #fff; stroke: #e2e8f0; stroke-width: 1.5; }
+    .title { font-size: 21px; font-weight: 700; fill: #0f172a; }
+    .sub { font-size: 14px; fill: #64748b; }
+    .flow { fill: none; stroke: #94a3b8; stroke-width: 2.5; marker-end: url(#arrow); }
+    .chip { font-size: 15px; font-weight: 700; fill: #fff; text-anchor: middle; }
+    .pill { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; }
+    .pilltext { font-size: 14px; font-weight: 600; fill: #334155; text-anchor: middle; }
+    .a { fill: #7c3aed; } .b { fill: #0284c7; } .c { fill: #d97706; }
+    .fire { fill: none; stroke-width: 2.5; stroke-linecap: round; }
+  </style>
+
+  <rect width="520" height="654" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+
+  <!-- Repeat path: fixes go from the judge back to the implementer. -->
+  <path class="flow" d="M56,482 L30,482 L30,58 L52,58"/>
+  <text class="sub" transform="translate(23,273) rotate(-90)" text-anchor="middle" font-weight="600">Fixes go back.</text>
+
+  <!-- 1. Build and fix: one model. -->
+  <rect class="card" x="56" y="16" width="448" height="84" rx="12"/>
+  <text class="title" x="76" y="52">Build &amp; Fix</text>
+  <text class="sub" x="76" y="76">Write code and pass tests.</text>
+  <rect class="pill" x="372" y="42" width="112" height="32" rx="16"/>
+  <text class="pilltext" x="428" y="63">1 Model</text>
+  <path class="flow" d="M280,100 L280,120"/>
+
+  <!-- 2. Review: three model families, each on its own. -->
+  <rect class="card" x="56" y="124" width="448" height="132" rx="12"/>
+  <text class="title" x="76" y="164">Review</text>
+  <text class="sub" x="76" y="188">Look for bugs, scope creep,</text>
+  <text class="sub" x="76" y="208">and over-engineering.</text>
+  <circle class="a" cx="340" cy="162" r="17"/><text class="chip" x="340" y="167">A</text>
+  <circle class="b" cx="400" cy="162" r="17"/><text class="chip" x="400" y="167">B</text>
+  <circle class="c" cx="460" cy="162" r="17"/><text class="chip" x="460" y="167">C</text>
+  <!-- Issues each model finds on its own: A 2, B 2, C 1. -->
+  <circle class="a" cx="332" cy="206" r="5.5"/><circle class="a" cx="348" cy="206" r="5.5"/>
+  <circle class="b" cx="392" cy="206" r="5.5"/><circle class="b" cx="408" cy="206" r="5.5"/>
+  <circle class="c" cx="460" cy="206" r="5.5"/>
+  <text class="sub" x="400" y="234" text-anchor="middle" font-size="13">Issues Found</text>
+  <path class="flow" d="M280,256 L280,276"/>
+
+  <!-- 3. Refute: the crossfire. Each model attacks findings it did not write. -->
+  <rect class="card" x="56" y="280" width="448" height="130" rx="12" stroke="#fda4af" stroke-width="2"/>
+  <text class="title" x="76" y="318">Refute</text>
+  <text class="sub" x="76" y="342">Each model attacks</text>
+  <text class="sub" x="76" y="362">the others' findings.</text>
+  <rect x="76" y="374" width="122" height="24" rx="12" fill="#ffe4e6"/>
+  <text x="137" y="391" text-anchor="middle" font-size="12" font-weight="700" fill="#be123c" letter-spacing="1">THE CROSSFIRE</text>
+  <!-- Findings keep their author's color: A f1 f2, B f3 f4, C f5. Each line is a model
+       attacking a finding it did not write. Crossed-out hollow findings fell. -->
+  <path class="fire" stroke="#0284c7" d="M392,362 L326,315"/>
+  <path class="fire" stroke="#d97706" d="M450,364 L360,315"/>
+  <path class="fire" stroke="#7c3aed" d="M350,362 L386,315"/>
+  <path class="fire" stroke="#d97706" d="M458,362 L428,315"/>
+  <path class="fire" stroke="#7c3aed" d="M354,368 L452,314"/>
+  <circle class="a" cx="320" cy="308" r="7"/>
+  <circle cx="355" cy="308" r="7" fill="#fff" stroke="#7c3aed" stroke-width="2" opacity="0.6"/>
+  <path d="M349,302 L361,314 M361,302 L349,314" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/>
+  <circle class="b" cx="390" cy="308" r="7"/>
+  <circle cx="425" cy="308" r="7" fill="#fff" stroke="#0284c7" stroke-width="2" opacity="0.6"/>
+  <path d="M419,302 L431,314 M431,302 L419,314" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/>
+  <circle class="c" cx="460" cy="308" r="7"/>
+  <circle class="a" cx="340" cy="378" r="17"/><text class="chip" x="340" y="383">A</text>
+  <circle class="b" cx="400" cy="378" r="17"/><text class="chip" x="400" y="383">B</text>
+  <circle class="c" cx="460" cy="378" r="17"/><text class="chip" x="460" y="383">C</text>
+  <path class="flow" d="M280,410 L280,430"/>
+
+  <!-- 4. Judge: one model rules on what survived. -->
+  <rect class="card" x="56" y="434" width="448" height="96" rx="12"/>
+  <text class="title" x="76" y="472">Judge</text>
+  <text class="sub" x="76" y="496">Real? In scope? Over-engineered?</text>
+  <text class="sub" x="76" y="516">Then fix, reject, or defer.</text>
+  <rect class="pill" x="372" y="466" width="112" height="32" rx="16"/>
+  <text class="pilltext" x="428" y="487">1 Model</text>
+
+  <!-- Exit: the condition is a label between two short arrows. -->
+  <path class="flow" d="M280,530 L280,543"/>
+  <rect x="190" y="546" width="180" height="28" rx="14" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text class="sub" x="280" y="565" text-anchor="middle">Nothing serious is left.</text>
+  <path class="flow" d="M280,574 L280,591"/>
+  <rect x="160" y="594" width="240" height="44" rx="22" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="280" y="622" text-anchor="middle" font-size="17" font-weight="700" fill="#047857">Human Review</text>
+</svg>
