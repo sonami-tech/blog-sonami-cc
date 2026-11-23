@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 706" role="img" aria-labelledby="title desc">
-  <title id="title">Anyone-Can-Pay (ACP) pattern</title>
-  <desc id="desc">Task: Send 50 PIG coin to receiver. Initial state: Sender has a regular cell with 200 PIG coin and 500 CKB. Receiver has a regular cell with 300 CKB. After ACP cell creation (one time): Sender has a regular cell with 200 PIG coin and 500 CKB (unchanged). Receiver has an ACP cell with 142 CKB (Anyone: can add PIG coin.; Only receiver: can take out.; new and empty), and a regular cell with 158 CKB (change from the 300 CKB cell). After transfer: Sender has a regular cell with 150 PIG coin and 500 CKB (remaining in cell; no CKB spent on receiver). Receiver has an ACP cell with 50 PIG coin and 142 CKB (sender added the coins; receiver did not sign), and a regular cell with 158 CKB (unchanged).</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 678" role="img" aria-labelledby="title desc">
+  <title id="title">Anyone-Can-Pay (ACP) Pattern</title>
+  <desc id="desc">Anyone-Can-Pay (ACP) Pattern. The task is to send 50 PIG coin to the receiver. Initial State: The sender has a regular cell with 200 PIG coin and 500 CKB. The receiver has a regular cell with 300 CKB. After ACP Cell Creation (One Time): The sender has a regular cell with 200 PIG coin and 500 CKB. The receiver has an ACP cell with 142 CKB. Anyone can add PIG coin. Only the receiver can remove it. The receiver has a regular cell with 158 CKB. It is change from 300 CKB. After Transfer: The sender has a regular cell with 150 PIG coin and 500 CKB. The sender spent no CKB on the receiver's cell. The receiver has an ACP cell with 50 PIG coin and 142 CKB. The sender added the coins. The receiver did not sign. The receiver has a regular cell with 158 CKB.</desc>
   <style>
     text { font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; }
     .task { font-size: 17px; font-weight: 700; fill: #0f172a; }
-    .col { font-size: 12px; font-weight: 700; fill: #64748b; letter-spacing: 0.08em; }
+    .col { font-size: 13px; font-weight: 700; fill: #64748b; }
     .stage { font-size: 15px; font-weight: 700; fill: #334155; }
     .fork { font-size: 13px; font-style: italic; fill: #64748b; }
     .rule { stroke: #e2e8f0; stroke-width: 1.5; }
@@ -14,8 +14,8 @@
     .special.same { stroke: #fcd34d; }
     .empty { fill: none; stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 5 4; }
     .spent { fill: none; stroke: #d97706; stroke-width: 1.5; stroke-dasharray: 6 4; }
-    .kind { font-size: 11px; font-weight: 700; fill: #64748b; letter-spacing: 0.06em; }
-    .skind { font-size: 11px; font-weight: 700; fill: #b45309; letter-spacing: 0.06em; }
+    .kind { font-size: 12px; font-weight: 700; fill: #64748b; }
+    .skind { font-size: 12px; font-weight: 700; fill: #b45309; }
     .amt { font-size: 14px; font-weight: 700; }
     .tok { fill: #7c3aed; } .ckb { fill: #334155; } .plus { fill: #94a3b8; font-weight: 400; }
     .rule-text { font-size: 12.5px; fill: #78350f; }
@@ -25,79 +25,76 @@
     .aggtext { font-size: 12.5px; fill: #334155; }
   </style>
 
-  <rect width="520" height="706" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect width="520" height="678" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
 
-  <text class="task" x="20" y="36">Task: Send 50 PIG coin to receiver</text>
-  <text class="col" x="20" y="66">SENDER</text>
-  <text class="col" x="268" y="66">RECEIVER</text>
+  <text class="task" x="20" y="36">Task: Send 50 PIG Coin to the Receiver</text>
+  <text class="col" x="20" y="66">Sender</text>
+  <text class="col" x="268" y="66">Receiver</text>
 
-  <!-- Initial state -->
-  <text class="stage" x="20" y="91">Initial state</text>
+  <!-- Initial State -->
+  <text class="stage" x="20" y="91">Initial State</text>
   <path class="rule" d="M20,100 L500,100"/>
   <g>
     <rect class="same" x="20" y="110" width="232" height="56" rx="10"/>
-    <text class="kind" x="34" y="132">REGULAR CELL</text>
+    <text class="kind" x="34" y="132">Regular Cell</text>
     <text class="amt" x="34" y="153"><tspan class="tok">200 PIG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">500 CKB</tspan></text>
   </g>
   <g>
     <rect class="same" x="268" y="110" width="232" height="56" rx="10"/>
-    <text class="kind" x="282" y="132">REGULAR CELL</text>
+    <text class="kind" x="282" y="132">Regular Cell</text>
     <text class="amt" x="282" y="153"><tspan class="ckb">300 CKB</tspan></text>
   </g>
 
-  <!-- After ACP cell creation (one time) -->
-  <text class="stage" x="20" y="207">After ACP cell creation (one time)</text>
+  <!-- After ACP Cell Creation (One Time) -->
+  <text class="stage" x="20" y="207">After ACP Cell Creation (One Time)</text>
   <path class="rule" d="M20,216 L500,216"/>
   <g>
-    <rect class="same" x="20" y="226" width="232" height="114" rx="10"/>
-    <text class="kind" x="34" y="248">REGULAR CELL</text>
+    <rect class="same" x="20" y="226" width="232" height="96" rx="10"/>
+    <text class="kind" x="34" y="248">Regular Cell</text>
     <text class="amt" x="34" y="269"><tspan class="tok">200 PIG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">500 CKB</tspan></text>
-    <text class="note" x="34" y="287">unchanged</text>
   </g>
   <g>
-    <rect class="special hot" x="268" y="226" width="232" height="114" rx="10"/>
-    <text class="skind" x="282" y="248">ACP CELL</text>
+    <rect class="special hot" x="268" y="226" width="232" height="96" rx="10"/>
+    <text class="skind" x="282" y="248">ACP Cell</text>
     <text class="amt" x="282" y="269"><tspan class="ckb">142 CKB</tspan></text>
-    <text class="rule-text" x="282" y="291"><tspan font-weight="700">Anyone:</tspan> can add PIG coin.</text>
-    <text class="rule-text" x="282" y="309"><tspan font-weight="700">Only receiver:</tspan> can take out.</text>
-    <text class="note" x="282" y="327">new and empty</text>
+    <text class="rule-text" x="282" y="291"><tspan font-weight="700">Anyone</tspan> can add PIG coin.</text>
+    <text class="rule-text" x="282" y="309"><tspan font-weight="700">Only the receiver</tspan> can remove it.</text>
   </g>
   <g>
-    <rect class="hot" x="268" y="348" width="232" height="74" rx="10"/>
-    <text class="kind" x="282" y="370">REGULAR CELL</text>
-    <text class="amt" x="282" y="391"><tspan class="ckb">158 CKB</tspan></text>
-    <text class="note" x="282" y="409">change from the 300 CKB cell</text>
+    <rect class="hot" x="268" y="330" width="232" height="78" rx="10"/>
+    <text class="kind" x="282" y="352">Regular Cell</text>
+    <text class="amt" x="282" y="373"><tspan class="ckb">158 CKB</tspan></text>
+    <text class="note" x="282" y="395">It is change from 300 CKB.</text>
   </g>
 
-  <!-- After transfer -->
-  <text class="stage" x="20" y="463">After transfer</text>
-  <path class="rule" d="M20,472 L500,472"/>
+  <!-- After Transfer -->
+  <text class="stage" x="20" y="449">After Transfer</text>
+  <path class="rule" d="M20,458 L500,458"/>
   <g>
-    <rect class="hot" x="20" y="482" width="232" height="92" rx="10"/>
-    <text class="kind" x="34" y="504">REGULAR CELL</text>
-    <text class="amt" x="34" y="525"><tspan class="tok">150 PIG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">500 CKB</tspan></text>
-    <text class="note" x="34" y="543">remaining in cell;</text>
-    <text class="note" x="34" y="561">no CKB spent on receiver</text>
+    <rect class="hot" x="20" y="468" width="232" height="96" rx="10"/>
+    <text class="kind" x="34" y="490">Regular Cell</text>
+    <text class="amt" x="34" y="511"><tspan class="tok">150 PIG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">500 CKB</tspan></text>
+    <text class="note" x="34" y="533">The sender spent no CKB on the</text>
+    <text class="note" x="34" y="551">receiver's cell.</text>
   </g>
   <g>
-    <rect class="special hot" x="268" y="482" width="232" height="92" rx="10"/>
-    <text class="skind" x="282" y="504">ACP CELL</text>
-    <text class="amt" x="282" y="525"><tspan class="tok">50 PIG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">142 CKB</tspan></text>
-    <text class="note" x="282" y="543">sender added the coins;</text>
-    <text class="note" x="282" y="561">receiver did not sign</text>
+    <rect class="special hot" x="268" y="468" width="232" height="96" rx="10"/>
+    <text class="skind" x="282" y="490">ACP Cell</text>
+    <text class="amt" x="282" y="511"><tspan class="tok">50 PIG coin</tspan><tspan class="plus"> + </tspan><tspan class="ckb">142 CKB</tspan></text>
+    <text class="rule-text" x="282" y="533">The sender added the coins.</text>
+    <text class="rule-text" x="282" y="551">The receiver did not sign.</text>
   </g>
   <g>
-    <rect class="same" x="268" y="582" width="232" height="74" rx="10"/>
-    <text class="kind" x="282" y="604">REGULAR CELL</text>
-    <text class="amt" x="282" y="625"><tspan class="ckb">158 CKB</tspan></text>
-    <text class="note" x="282" y="643">unchanged</text>
+    <rect class="same" x="268" y="572" width="232" height="56" rx="10"/>
+    <text class="kind" x="282" y="594">Regular Cell</text>
+    <text class="amt" x="282" y="615"><tspan class="ckb">158 CKB</tspan></text>
   </g>
 
   <!-- Legend. -->
-  <rect class="hot" x="20" y="674" width="18" height="14" rx="4"/>
-  <text class="note" x="46" y="686">New or changed</text>
-  <rect class="same" x="166" y="674" width="18" height="14" rx="4"/>
-  <text class="note" x="192" y="686">Unchanged</text>
-  <rect class="special same" x="277" y="674" width="18" height="14" rx="4"/>
-  <text class="note" x="303" y="686">ACP cell</text>
+  <rect class="hot" x="20" y="646" width="18" height="14" rx="4"/>
+  <text class="note" x="46" y="658">New or Changed</text>
+  <rect class="same" x="166" y="646" width="18" height="14" rx="4"/>
+  <text class="note" x="192" y="658">Unchanged</text>
+  <rect class="special same" x="277" y="646" width="18" height="14" rx="4"/>
+  <text class="note" x="303" y="658">ACP Cell</text>
 </svg>
