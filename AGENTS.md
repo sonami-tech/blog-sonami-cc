@@ -1,11 +1,12 @@
-# Blog.CKB.tools Project Configuration
+# Sōnami Blog Project Configuration
 
 ## Project Overview
-This is a blog site built with 11ty (Eleventy) static site generator, using Markdown for content and Tailwind CSS for styling.
+This is the Sōnami Blog, served at `blog.sonami.cc`. It is built with the 11ty (Eleventy) static site generator, using Markdown for content and Tailwind CSS for styling.
 
 ## Branding Convention
-- Always use lowercase "tools" in domain references: "Blog.CKB.tools" or "CKB.tools"
-- Never capitalize as "Tools" in any context (titles, headers, text, etc.)
+- The site name is "Sōnami Blog", with a macron on the "ō". The header and page titles in `src/_includes/` are the source of truth.
+- The company name is "Sonami Inc." in the copyright line.
+- When a post mentions the CKB.tools site, always write "CKB.tools" with a lowercase "tools".
 
 ## Technology Stack
 - **Static Site Generator**: 11ty v3.
@@ -18,7 +19,7 @@ This is a blog site built with 11ty (Eleventy) static site generator, using Mark
 
 ## Project Structure
 ```
-blog.ckb.tools/
+blog.sonami.cc/
 ├── src/                    # All source files.
 │   ├── _includes/         # Templates and partials.
 │   │   ├── layouts/       # Page layouts.
@@ -41,7 +42,7 @@ The slug field in frontmatter allows for permanent URLs even if titles change:
 ```markdown
 ---
 title: "Post Title Can Change"
-slug: "001-permanent-url-slug"
+slug: "permanent-url-slug"
 date: 2024-01-15
 ---
 ```

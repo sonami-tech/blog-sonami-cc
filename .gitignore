@@ -246,3 +246,6 @@ bun.lockb
 
 # Playwright MCP testing artifacts
 .playwright-mcp/
+
+# Local agent settings
+.claude/

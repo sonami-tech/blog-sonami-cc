@@ -1,4 +1,4 @@
-# Blog.CKB.tools
+# Sōnami Blog
 
 A simple, elegant blog built with 11ty (Eleventy) and Tailwind CSS. Features responsive design, automatic dark/light mode switching based on system preferences, and syntax highlighting for code blocks.
 
@@ -31,7 +31,7 @@ A simple, elegant blog built with 11ty (Eleventy) and Tailwind CSS. Features res
 1. Clone the repository:
    ```bash
    git clone <repository-url>
-   cd blog.ckb.tools
+   cd blog.sonami.cc
    ```
 
 2. Install dependencies:
@@ -113,11 +113,7 @@ Deploy the `docs/` directory to your hosting provider after running `bun run bui
 
 ## Branding Convention
 
-Always use lowercase "tools" in domain references:
-- ✅ "Blog.ckb.tools" 
-- ✅ "BLOG.ckb.tools" 
-- ✅ "CKB.tools"
-- ❌ "Blog.CKB.Tools" or "CKB.Tools"
+See the "Branding Convention" section in `AGENTS.md`.
 
 ## License
 

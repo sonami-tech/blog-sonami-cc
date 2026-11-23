@@ -90,4 +90,4 @@ For example, if your post ID is "ckb-005", put images in `/assets/images/posts/c
 
 Summarize the key points and provide next steps or further reading suggestions.
 
-This template includes all standard metadata fields and follows the Blog.CKB.tools content guidelines.
+This template includes all standard metadata fields and follows the Sōnami Blog content guidelines.

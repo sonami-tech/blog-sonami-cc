@@ -1,4 +1,4 @@
-# Blog.CKB.tools - Post Guidelines
+# Sōnami Blog - Post Guidelines
 
 ## Post Template Location
 
