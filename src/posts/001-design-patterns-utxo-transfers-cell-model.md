@@ -3,8 +3,7 @@
 title: "Design Patterns: UTXO Transfers Using the Cell Model"
 slug: "design-patterns-utxo-transfers-cell-model"
 permalink: /posts/{{ slug }}/
-date: 2025-09-02
-draft: true
+date: 2026-08-18
 layout: layouts/post.njk
 
 # STANDARD FIELDS  
@@ -14,7 +13,7 @@ id: "utxo-transfers"  # Used for image folder: /assets/images/posts/utxo-transfe
 
 # OPTIONAL FIELDS
 # pinned: true  # Uncomment to pin post
-# updated: 2025-09-03 # Only add when post is actually updated
+updated: 2026-11-23
 post-image: "/assets/images/posts/utxo-transfers/post-image.jpg"
 ---
 

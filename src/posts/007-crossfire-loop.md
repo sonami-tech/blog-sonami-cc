@@ -3,8 +3,7 @@
 title: "Crossfire Loop: You Are the Bottleneck"
 slug: "crossfire-loop-multi-model-review"
 permalink: /posts/{{ slug }}/
-date: 2026-09-08
-draft: true
+date: 2026-11-23
 layout: layouts/post.njk
 
 # STANDARD FIELDS

@@ -3,8 +3,7 @@
 title: "Using the CKBHash Function in CKB Development"
 slug: "using-the-ckbhash-function-in-ckb-development"
 permalink: /posts/{{ slug }}/
-date: 2025-09-10
-draft: true
+date: 2026-09-15
 layout: layouts/post.njk
 
 # STANDARD FIELDS  
@@ -14,7 +13,7 @@ id: "ckbhash"  # Used for image folder: /assets/images/posts/ckbhash/
 
 # OPTIONAL FIELDS
 # pinned: true  # Uncomment to pin post
-# updated: 2025-09-10  # Only add when post is actually updated
+updated: 2026-11-23
 post-image: "/assets/images/posts/ckbhash/post-image.jpg"
 ---
 
