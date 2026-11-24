@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="en" class="h-full"><head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Posts tagged 'hashing' | Sōnami Blog</title>
+	<meta name="description" content="Insights and updates from Sōnami - Where innovative technology meets creative brilliance">
+
+	<!-- CSS -->
+	<link rel="stylesheet" href="/assets/css/main.css">
+
+	<!-- Favicon -->
+	<link rel="icon" type="image/png" href="/favicon.png">
+
+	<!-- Theme Detection -->
+	<script>
+		// Apply theme to html element immediately to prevent flash
+		(function() {
+			const theme = localStorage.getItem('theme') || 'system';
+			const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+			if (isDark) {
+				document.documentElement.classList.add('dark');
+			}
+		})();
+
+		// Theme management: supports 'light', 'dark', or 'system'
+		function updateTheme() {
+			const theme = localStorage.getItem('theme') || 'system';
+			const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+			if (isDark) {
+				document.documentElement.classList.add('dark');
+				if (document.body) document.body.classList.add('dark');
+			} else {
+				document.documentElement.classList.remove('dark');
+				if (document.body) document.body.classList.remove('dark');
+			}
+
+			// Update logo if it exists
+			const logo = document.getElementById('sonami-logo');
+			if (logo) {
+				logo.src = isDark ? '/assets/images/sonami-logo-light-text.png' : '/assets/images/sonami-logo.png';
+			}
+		}
+
+		// Listen for system preference changes
+		window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateTheme);
+
+		// Apply theme once DOM is ready
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', updateTheme);
+		} else {
+			updateTheme();
+		}
+	</script>
+
+</head>
+<body class="min-h-full flex flex-col">
+	<header class="header-bg border-b border-visible">
+	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+		<div class="flex items-center justify-between py-3">
+			<!-- Site Logo/Title -->
+			<div class="flex-shrink-0">
+				<a href="/" class="font-semibold content-text text-lg">
+					Sōnami Blog
+				</a>
+			</div>
+
+			<!-- Theme Toggle -->
+			<button id="theme-toggle" onclick="toggleTheme()" class="theme-toggle cursor-pointer" aria-label="Toggle theme" title="System Theme">
+				◐
+			</button>
+		</div>
+	</div>
+</header>
+
+	<main class="flex-1">
+		
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+	<header class="mb-8">
+		<h1 class="text-3xl font-bold content-text mb-4">
+			Posts tagged "hashing"
+		</h1>
+		<p class="content-text">
+			<a href="/" class="link-blue">← Back to all posts</a>
+		</p>
+	</header>
+
+	<section>
+		
+		
+		<div class="space-y-4 sm:space-y-6">
+			
+			<article class="post-card flow-root">
+				<header class="mb-4">
+					<h2 class="text-xl font-semibold mb-2">
+						<a href="/posts/using-the-ckbhash-function-in-ckb-development/" class="content-text link-blue">
+							Using the CKBHash Function in CKB Development
+						</a>
+					</h2>
+					<div class="text-sm mb-3 content-text">
+						<time datetime="2026-09-15">
+							September 15, 2026
+						</time>
+					</div>
+					
+				</header>
+				
+				<div class="mb-4 content-text">
+					
+					When building smart contracts on CKB you are free to use any cryptographic function that you wish to use. However, many of the system scripts and within the commonly used libraries rely on Blake2b.
+In this post we describe some of the specific CKB conventions on how to use it properly with the exist...
+				</div>
+				
+				<a href="/posts/using-the-ckbhash-function-in-ckb-development/" class="inline-flex items-center font-medium link-blue">
+					Read more
+					<svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+					</svg>
+				</a>
+			</article>
+			
+		</div>
+		
+	</section>
+</div>
+	</main>
+
+	<footer class="footer-bg border-t border-visible mt-auto">
+	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+		<!-- Main Footer Content -->
+		<div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+			<!-- About Section - Takes up 2 columns (1/2 width) -->
+			<div class="md:col-span-2">
+				<h3 class="font-semibold content-text mb-3">About</h3>
+				<!-- Single paragraph for small screens -->
+				<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed text-justify sm:hidden">
+					Insights and updates from Sōnami on blockchain, AI, and emerging technologies. Exploring decentralized innovation across multiple ecosystems, including Nervos CKB and other UTXO-based blockchains that continue to evolve and push forward the boundaries of blockchain innovation.
+				</p>
+				<!-- Two paragraphs for larger screens -->
+				<div class="hidden sm:block">
+					<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3 text-left">
+						Insights and updates from Sōnami on blockchain, AI, and emerging technologies.
+					</p>
+					<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed text-left">
+						Exploring decentralized innovation across multiple ecosystems, including Nervos CKB and other UTXO-based blockchains that continue to evolve and push forward the boundaries of blockchain innovation.
+					</p>
+				</div>
+			</div>
+
+			<!-- Quick Links - Takes up 1 column (1/4 width) -->
+			<div>
+				<h3 class="font-semibold content-text mb-3">Quick Links</h3>
+				<ul class="space-y-2 text-sm">
+					<li>
+						<a href="/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">All Posts</a>
+					</li>
+					<li>
+						<a href="https://sonami.cc" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Sōnami Home</a>
+					</li>
+					<li>
+						<a href="https://sonami.cc#contact" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contact Us</a>
+					</li>
+				</ul>
+			</div>
+
+			<!-- Topics - Takes up 1 column (1/4 width) -->
+			<div>
+				<h3 class="font-semibold content-text mb-3">Topics</h3>
+				<ul class="space-y-2 text-sm">
+					<li>
+						<a href="/tags/development/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Blockchain Development</a>
+					</li>
+					<li>
+						<a href="/tags/smart-contracts/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Smart Contracts</a>
+					</li>
+					<li>
+						<a href="/tags/nervos/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Nervos CKB</a>
+					</li>
+					<li>
+						<a href="/tags/mining/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Mining</a>
+					</li>
+					<li>
+						<a href="/tags/utxo/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">UTXO</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+
+		<!-- Copyright -->
+		<div class="text-center pt-6 border-t border-slate-200 dark:border-slate-800">
+			<p class="text-xs text-slate-500 dark:text-slate-500">
+				© 2025-2026 Sonami Inc. All rights reserved.
+			</p>
+		</div>
+	</div>
+</footer>
+
+	<!-- Theme Toggle Script -->
+	<script>
+		function toggleTheme() {
+			const currentTheme = localStorage.getItem('theme') || 'system';
+			const themes = ['system', 'light', 'dark'];
+			const currentIndex = themes.indexOf(currentTheme);
+			const nextTheme = themes[(currentIndex + 1) % themes.length];
+
+			localStorage.setItem('theme', nextTheme);
+			updateTheme();
+
+			// Update button text and logo
+			const button = document.getElementById('theme-toggle');
+			if (button) {
+				const icons = { system: '◐', light: '☀', dark: '☾' };
+				const titles = { system: 'System Theme', light: 'Light Theme', dark: 'Dark Theme' };
+				button.textContent = icons[nextTheme];
+				button.title = titles[nextTheme];
+			}
+		}
+
+		// Initialize button on page load
+		window.addEventListener('DOMContentLoaded', () => {
+			const button = document.getElementById('theme-toggle');
+			if (button) {
+				const currentTheme = localStorage.getItem('theme') || 'system';
+				const icons = { system: '◐', light: '☀', dark: '☾' };
+				const titles = { system: 'System Theme', light: 'Light Theme', dark: 'Dark Theme' };
+				button.textContent = icons[currentTheme];
+				button.title = titles[currentTheme];
+			}
+		});
+	</script>
+
+</body></html>

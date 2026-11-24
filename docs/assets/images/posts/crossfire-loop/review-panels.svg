@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 290" role="img" aria-labelledby="title desc">
+  <title id="title">Review Panels</title>
+  <desc id="desc">Three panels. The Astra Panel has three seats: Claude Opus at high effort, GPT Astra at low effort, and Grok at high effort. The Fable Panel has three seats: Claude Fable at low effort, GPT Sol at high effort, and Grok at high effort. The Hard Problems panel has all five seats: Claude Opus, GPT Sol, and Grok at high effort, plus Claude Fable and GPT Astra at low effort. Claude Fable and GPT Astra are the premium models.</desc>
+  <style>
+    text { font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; }
+    .card { fill: #fff; stroke: #e2e8f0; stroke-width: 1.5; }
+    .title { font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .seat { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.2; }
+    .name { font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .co { font-size: 11px; fill: #64748b; }
+    .eff { fill: #fff; stroke: #cbd5e1; stroke-width: 1; }
+    .efftext { font-size: 11px; font-weight: 600; fill: #475569; text-anchor: middle; }
+    .legend { font-size: 12px; fill: #475569; }
+    /* Company colors. Premium seats get a tint and border in their company color. */
+    .anth { fill: #d97706; } .oai { fill: #0284c7; } .sxai { fill: #7c3aed; }
+    .anth-prem { fill: #fffbeb; stroke: #d97706; stroke-width: 1.5; }
+    .oai-prem { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <!-- Seat: 142 wide, 36 tall. Company color bar on the left, effort tag on the right. -->
+    <g id="opus"><rect class="seat" width="142" height="36" rx="7"/><rect class="anth" x="6" y="7" width="3.5" height="22" rx="1.75"/><text class="name" x="16" y="16">Claude Opus</text><text class="co" x="16" y="30">Anthropic</text><rect class="eff" x="107" y="10" width="30" height="16" rx="8"/><text class="efftext" x="122" y="22">High</text></g>
+    <g id="sol"><rect class="seat" width="142" height="36" rx="7"/><rect class="oai" x="6" y="7" width="3.5" height="22" rx="1.75"/><text class="name" x="16" y="16">GPT Sol</text><text class="co" x="16" y="30">OpenAI</text><rect class="eff" x="107" y="10" width="30" height="16" rx="8"/><text class="efftext" x="122" y="22">High</text></g>
+    <g id="grok"><rect class="seat" width="142" height="36" rx="7"/><rect class="sxai" x="6" y="7" width="3.5" height="22" rx="1.75"/><text class="name" x="16" y="16">Grok</text><text class="co" x="16" y="30">SpaceXAI</text><rect class="eff" x="107" y="10" width="30" height="16" rx="8"/><text class="efftext" x="122" y="22">High</text></g>
+    <g id="fable"><rect class="anth-prem" width="142" height="36" rx="7"/><rect class="anth" x="6" y="7" width="3.5" height="22" rx="1.75"/><text class="name" x="16" y="16">Claude Fable</text><text class="co" x="16" y="30">Anthropic</text><rect class="eff" x="107" y="10" width="30" height="16" rx="8"/><text class="efftext" x="122" y="22">Low</text></g>
+    <g id="astra"><rect class="oai-prem" width="142" height="36" rx="7"/><rect class="oai" x="6" y="7" width="3.5" height="22" rx="1.75"/><text class="name" x="16" y="16">GPT Astra</text><text class="co" x="16" y="30">OpenAI</text><rect class="eff" x="107" y="10" width="30" height="16" rx="8"/><text class="efftext" x="122" y="22">Low</text></g>
+  </defs>
+
+  <rect width="520" height="290" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+
+  <!-- Astra Panel: 3 seats. -->
+  <rect class="card" x="12" y="12" width="158" height="242" rx="10"/>
+  <text class="title" x="20" y="36">Astra Panel</text>
+  <use href="#opus" x="20" y="46"/>
+  <use href="#astra" x="20" y="87"/>
+  <use href="#grok" x="20" y="128"/>
+
+  <!-- Fable Panel: 3 seats. -->
+  <rect class="card" x="181" y="12" width="158" height="242" rx="10"/>
+  <text class="title" x="189" y="36">Fable Panel</text>
+  <use href="#fable" x="189" y="46"/>
+  <use href="#sol" x="189" y="87"/>
+  <use href="#grok" x="189" y="128"/>
+
+  <!-- Hard Problems: all 5 seats. -->
+  <rect class="card" x="350" y="12" width="158" height="242" rx="10"/>
+  <text class="title" x="358" y="36">Hard Problems</text>
+  <use href="#opus" x="358" y="46"/>
+  <use href="#sol" x="358" y="87"/>
+  <use href="#grok" x="358" y="128"/>
+  <use href="#fable" x="358" y="169"/>
+  <use href="#astra" x="358" y="210"/>
+
+  <!-- Legend. -->
+  <rect class="anth-prem" x="20" y="265" width="16" height="14" rx="4"/>
+  <rect class="oai-prem" x="40" y="265" width="16" height="14" rx="4"/>
+  <text class="legend" x="64" y="277">Premium Model</text>
+  <rect class="eff" x="180" y="264" width="32" height="16" rx="8"/>
+  <text class="efftext" x="196" y="276">High</text>
+  <text class="legend" x="220" y="277">Thinking Effort</text>
+</svg>

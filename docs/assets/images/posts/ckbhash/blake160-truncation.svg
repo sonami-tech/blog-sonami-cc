@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 236" role="img" aria-labelledby="title desc">
+  <title id="title">Blake160 is the first 20 bytes of ckbhash</title>
+  <desc id="desc">Ckbhash always outputs 32 bytes. Blake160 keeps the first 20 bytes and drops the last 12. Example: the ckbhash of a public key is c8328aabcd9b9e8e64fbc566c4385c3bdeb219d7c82c5c82651aa688cf6dee26. The first 20 bytes, c8328aabcd9b9e8e64fbc566c4385c3bdeb219d7, become the lock arg.</desc>
+  <style>
+    text { font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; }
+    .title { font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .idx { font-size: 12px; fill: #64748b; text-anchor: middle; }
+    .note { font-size: 13px; fill: #64748b; }
+    .keep { fill: #0284c7; }
+    .drop { fill: #e2e8f0; }
+    .bracket { fill: none; stroke-width: 2; }
+    .keeplabel { font-size: 14px; font-weight: 600; fill: #0284c7; text-anchor: middle; }
+    .droplabel { font-size: 14px; font-weight: 600; fill: #64748b; text-anchor: middle; }
+    .mono { font-family: 'Courier New', monospace; font-size: 11px; }
+  </style>
+
+  <rect width="520" height="236" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+
+  <text class="title" x="36" y="34">ckbhash output: always 32 bytes</text>
+
+  <!-- Byte offsets. One byte = 14px, starting at x = 36. -->
+  <text class="idx" x="36" y="56">0</text>
+  <text class="idx" x="316" y="56">20</text>
+  <text class="idx" x="484" y="56">32</text>
+
+  <!-- Bytes 0 to 19: kept. -->
+  <g class="keep">
+    <rect x="36" y="62" width="13" height="28" rx="2"/><rect x="50" y="62" width="13" height="28" rx="2"/>
+    <rect x="64" y="62" width="13" height="28" rx="2"/><rect x="78" y="62" width="13" height="28" rx="2"/>
+    <rect x="92" y="62" width="13" height="28" rx="2"/><rect x="106" y="62" width="13" height="28" rx="2"/>
+    <rect x="120" y="62" width="13" height="28" rx="2"/><rect x="134" y="62" width="13" height="28" rx="2"/>
+    <rect x="148" y="62" width="13" height="28" rx="2"/><rect x="162" y="62" width="13" height="28" rx="2"/>
+    <rect x="176" y="62" width="13" height="28" rx="2"/><rect x="190" y="62" width="13" height="28" rx="2"/>
+    <rect x="204" y="62" width="13" height="28" rx="2"/><rect x="218" y="62" width="13" height="28" rx="2"/>
+    <rect x="232" y="62" width="13" height="28" rx="2"/><rect x="246" y="62" width="13" height="28" rx="2"/>
+    <rect x="260" y="62" width="13" height="28" rx="2"/><rect x="274" y="62" width="13" height="28" rx="2"/>
+    <rect x="288" y="62" width="13" height="28" rx="2"/><rect x="302" y="62" width="13" height="28" rx="2"/>
+  </g>
+  <!-- Bytes 20 to 31: dropped. -->
+  <g class="drop">
+    <rect x="316" y="62" width="13" height="28" rx="2"/><rect x="330" y="62" width="13" height="28" rx="2"/>
+    <rect x="344" y="62" width="13" height="28" rx="2"/><rect x="358" y="62" width="13" height="28" rx="2"/>
+    <rect x="372" y="62" width="13" height="28" rx="2"/><rect x="386" y="62" width="13" height="28" rx="2"/>
+    <rect x="400" y="62" width="13" height="28" rx="2"/><rect x="414" y="62" width="13" height="28" rx="2"/>
+    <rect x="428" y="62" width="13" height="28" rx="2"/><rect x="442" y="62" width="13" height="28" rx="2"/>
+    <rect x="456" y="62" width="13" height="28" rx="2"/><rect x="470" y="62" width="13" height="28" rx="2"/>
+  </g>
+
+  <path class="bracket" stroke="#0284c7" d="M37,98 L37,104 L314,104 L314,98"/>
+  <text class="keeplabel" x="175" y="124">blake160: keep 20 bytes</text>
+  <path class="bracket" stroke="#94a3b8" d="M317,98 L317,104 L482,104 L482,98"/>
+  <text class="droplabel" x="400" y="124">drop 12 bytes</text>
+
+  <!-- Example hash: 2 hex characters per byte, stretched to line up with the bar. -->
+  <text class="note" x="36" y="160">Example: ckbhash of a public key</text>
+  <text class="mono" x="36" y="180" textLength="448" lengthAdjust="spacing"><tspan fill="#0284c7" font-weight="700">c8328aabcd9b9e8e64fbc566c4385c3bdeb219d7</tspan><tspan fill="#94a3b8">c82c5c82651aa688cf6dee26</tspan></text>
+  <text class="note" x="36" y="212">Lock arg: <tspan class="mono" fill="#0284c7" font-weight="700" font-size="12">0xc8328aabcd9b9e8e64fbc566c4385c3bdeb219d7</tspan></text>
+</svg>

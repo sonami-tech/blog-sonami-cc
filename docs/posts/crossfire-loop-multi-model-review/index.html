@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="en" class="h-full"><head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Crossfire Loop: You Are the Bottleneck | Sōnami Blog</title>
+	<meta name="description" content="Insights and updates from Sōnami - Where innovative technology meets creative brilliance">
+
+	<!-- CSS -->
+	<link rel="stylesheet" href="/assets/css/main.css">
+
+	<!-- Favicon -->
+	<link rel="icon" type="image/png" href="/favicon.png">
+
+	<!-- Theme Detection -->
+	<script>
+		// Apply theme to html element immediately to prevent flash
+		(function() {
+			const theme = localStorage.getItem('theme') || 'system';
+			const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+			if (isDark) {
+				document.documentElement.classList.add('dark');
+			}
+		})();
+
+		// Theme management: supports 'light', 'dark', or 'system'
+		function updateTheme() {
+			const theme = localStorage.getItem('theme') || 'system';
+			const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+			if (isDark) {
+				document.documentElement.classList.add('dark');
+				if (document.body) document.body.classList.add('dark');
+			} else {
+				document.documentElement.classList.remove('dark');
+				if (document.body) document.body.classList.remove('dark');
+			}
+
+			// Update logo if it exists
+			const logo = document.getElementById('sonami-logo');
+			if (logo) {
+				logo.src = isDark ? '/assets/images/sonami-logo-light-text.png' : '/assets/images/sonami-logo.png';
+			}
+		}
+
+		// Listen for system preference changes
+		window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateTheme);
+
+		// Apply theme once DOM is ready
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', updateTheme);
+		} else {
+			updateTheme();
+		}
+	</script>
+
+</head>
+<body class="min-h-full flex flex-col">
+	<header class="header-bg border-b border-visible">
+	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+		<div class="flex items-center justify-between py-3">
+			<!-- Site Logo/Title -->
+			<div class="flex-shrink-0">
+				<a href="/" class="font-semibold content-text text-lg">
+					Sōnami Blog
+				</a>
+			</div>
+
+			<!-- Theme Toggle -->
+			<button id="theme-toggle" onclick="toggleTheme()" class="theme-toggle cursor-pointer" aria-label="Toggle theme" title="System Theme">
+				◐
+			</button>
+		</div>
+	</div>
+</header>
+
+	<main class="flex-1">
+		
+<article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+	<header class="mb-8">
+		<h1 class="text-4xl font-bold content-text mb-4">
+			Crossfire Loop: You Are the Bottleneck
+		</h1>
+		<div class="text-sm content-text mb-4">
+			
+			<div class="">
+				By Jordan Mack
+			</div>
+			
+			<div>
+				<time datetime="2026-11-23">
+					November 23, 2026
+				</time>
+				
+			</div>
+		</div>
+		
+	</header>
+
+	<div class="prose prose-lg max-w-none">
+		<p>Software engineering used to operate at a slower pace. Difficult architectural decisions were followed by an extended period of implementation and testing. AI is taking over the implementation and testing. Now the job of a software engineer is only the difficult parts, condensed into a non-stop, mentally taxing stream.</p>
+<p>You are the bottleneck.</p>
+<p>Human intellect is still required for any serious engineering task, and it is the scarcest resource. Scaling means minimizing human involvement to only what is absolutely essential.</p>
+<p>The Crossfire Loop is the agentic engineering solution we use at Sōnami. A panel of different AI models reviews the work. The models attack each other's findings and work together to push the work as far as it can go before a human ever looks at it.</p>
+<h2 id="different-models%2C-different-blind-spots" tabindex="-1"><a class="header-anchor" href="#different-models%2C-different-blind-spots"><span>Different Models, Different Blind Spots</span></a></h2>
+<p>Every model has strengths and weaknesses. One model is good at finding race conditions, another notices a missing test, and a third reads the spec more closely. When one model reviews its own work, it misses the same things it missed while writing.</p>
+<p><img src="/assets/images/posts/crossfire-loop/blind-spots.svg" alt="Six bugs in one change. Each of three models catches three bugs, but different ones. Together they catch five of the six."></p>
+<p>Their blind spots differ, so a panel from different model families catches more. That has a cost. A panel uses several times the tokens of a single reviewer.</p>
+<h2 id="the-loop" tabindex="-1"><a class="header-anchor" href="#the-loop"><span>The Loop</span></a></h2>
+<p><img src="/assets/images/posts/crossfire-loop/loop-cycle.svg" alt="One model builds. Models from three companies review the change on their own. They look for bugs, scope creep, and over-engineering. Then the same models attack each other's findings, and two of five findings fall. One judge model asks of each remaining issue: is it real, is it in scope, and is the fix over-engineered? Then it rules fix, reject, or defer. Fixes go back to the implementer and the loop repeats. When nothing serious is left, the work goes to human review."></p>
+<ol>
+<li><strong>Build.</strong> The implementer writes the change. Tests must pass before any review.</li>
+<li><strong>Review.</strong> The panel reviews the change, each model with a fresh context. They look for bugs, scope creep, and over-engineering. Extra complexity counts as a defect.</li>
+<li><strong>Refute.</strong> More reviewers also mean more false alarms. So the same panel tries to prove each finding wrong.</li>
+<li><strong>Judge.</strong> One judge model checks each finding against the code. Is it real? Is it in scope? Is the proposed fix over-engineered? Then it rules: fix, reject, or defer. Deferred items go to human review.</li>
+<li><strong>Fix.</strong> The implementer fixes each accepted issue and runs the tests again.</li>
+</ol>
+<p>The loop repeats until a round finds nothing serious.</p>
+<h2 id="who-builds%2C-who-reviews" tabindex="-1"><a class="header-anchor" href="#who-builds%2C-who-reviews"><span>Who Builds, Who Reviews</span></a></h2>
+<p>The loop has two jobs, and they need different models. The <strong>implementer</strong> writes and fixes the code. It does most of the work, so it uses most of the tokens. It must be capable, but depending on the task, a premium model can be overkill. The <strong>panel</strong> reviews. Its models must be strong, and they must come from different companies, so their blind spots differ.</p>
+<p><strong>Implementers</strong></p>
+<div class="[&amp;_td:first-child]:whitespace-nowrap">
+<div style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th>Work</th>
+<th>Model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Most Issues</td>
+<td>Most of the work is everyday features, bug fixes, and refactors. Use Claude Opus, GPT Sol, or Grok. Open-weight models also work well here: Kimi, GLM, DeepSeek, Qwen, MiniMax, etc.</td>
+</tr>
+<tr>
+<td>Complex or Difficult Issues</td>
+<td>Architecture changes and hard-to-find bugs need the strongest implementer. Use Claude Opus or GPT Sol.</td>
+</tr>
+<tr>
+<td>UI and Visual Work</td>
+<td>Use Claude Opus.</td>
+</tr>
+<tr>
+<td>Long-Form Writing</td>
+<td>This includes blog posts and page content. Use Claude Opus.</td>
+</tr>
+<tr>
+<td>Small, Non-Functional Fixes</td>
+<td>Labels, comments, and typos need little skill. Use a smaller model, such as GPT Luna or Claude Sonnet.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><strong>Panel</strong></p>
+<p>A normal panel has three seats: one each from Anthropic, OpenAI, and SpaceXAI. One seat goes to a premium model. A hard problem gets all five.</p>
+<p><img src="/assets/images/posts/crossfire-loop/review-panels.svg" alt="Three panels. The Astra Panel has three seats: Claude Opus at high effort, GPT Astra at low effort, and Grok at high effort. The Fable Panel has three seats: Claude Fable at low effort, GPT Sol at high effort, and Grok at high effort. The Hard Problems panel has all five seats: Claude Opus, GPT Sol, and Grok at high effort, plus Claude Fable and GPT Astra at low effort. Claude Fable and GPT Astra are the premium models."></p>
+<p>Premium models are stronger but cost much more, so they run at low effort. Even at low effort, they offer significant benefit because their baseline knowledge is much higher. The other models run at high effort. If the panel still disagrees after three rounds, another premium model joins the debate to break the tie. If the disagreement survives that, it goes to human review.</p>
+<p><strong>Why not only premium models?</strong> Premium models are the strongest, so one premium model, or a panel of only premium models, seems like enough. Testing shows otherwise. The lighter models still sometimes catch issues that the premium models miss, often enough to earn their seats.</p>
+<p><strong>Why these three companies?</strong> Open-weight models from Chinese labs add little to a panel. On reviews and hard problems, they rarely find anything that the OpenAI, Anthropic, and SpaceXAI models have not already found. This may be because they were distilled from models produced by these three frontier companies.</p>
+<h2 id="not-just-code" tabindex="-1"><a class="header-anchor" href="#not-just-code"><span>Not Just Code</span></a></h2>
+<p>The same loop works for design. One model drafts a plan, a design, or a recommendation. The panel attacks it and works toward the best version. The draft reaches a human only once nothing serious is left. The next chart started this way. Three models each proposed a design, then debated the best approach until they agreed unanimously.</p>
+<h2 id="what-reaches-human-review" tabindex="-1"><a class="header-anchor" href="#what-reaches-human-review"><span>What Reaches Human Review</span></a></h2>
+<p><img src="/assets/images/posts/crossfire-loop/what-reaches-you.svg" alt="Both setups start with the same 6 bugs and 4 decisions. One model reviewing itself resolves 3 bugs and 1 decision, but its fixes add 4 new bugs, so 7 bugs and 3 decisions go to human review. Crossfire resolves 5 bugs and 2 decisions, and its fixes add 1 new bug, so 2 bugs and 2 decisions go to human review."></p>
+<p>The last column is what goes to human review. Crossfire cannot resolve everything, but the combined panel leaves far less behind. Humans still set the project direction and make the difficult decisions. Most other issues are resolved before the work reaches them.</p>
+<h2 id="counting-the-real-cost" tabindex="-1"><a class="header-anchor" href="#counting-the-real-cost"><span>Counting the Real Cost</span></a></h2>
+<p>Crossfire is more expensive than the usual method, where one model writes the code and a human reviews every change. Running multiple frontier models on every change means paying for multiple subscriptions, and that cost adds up fast. But the cost is a tradeoff. In return, you get fewer bugs and better code, and you move significantly faster.</p>
+<p>An engineer's time costs more than subscriptions. At Sōnami, the loop removes many days of unnecessary review each month for every engineer. Put a price on those days, and the subscriptions look small. In most cases, the extra cost is easily justified.</p>
+<p>You are still the bottleneck. Crossfire makes sure your time is used only for the work that actually needs you.</p>
+<p>The subscriptions cost money. The reviews you never have to do are worth more.</p>
+
+	</div>
+
+	<footer class="mt-12 pt-8 border-t border-visible">
+		<div class="flex justify-between items-center">
+			<a href="/" class="link-blue font-medium">
+				← Back to posts
+			</a>
+		</div>
+	</footer>
+</article>
+	</main>
+
+	<footer class="footer-bg border-t border-visible mt-auto">
+	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+		<!-- Main Footer Content -->
+		<div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+			<!-- About Section - Takes up 2 columns (1/2 width) -->
+			<div class="md:col-span-2">
+				<h3 class="font-semibold content-text mb-3">About</h3>
+				<!-- Single paragraph for small screens -->
+				<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed text-justify sm:hidden">
+					Insights and updates from Sōnami on blockchain, AI, and emerging technologies. Exploring decentralized innovation across multiple ecosystems, including Nervos CKB and other UTXO-based blockchains that continue to evolve and push forward the boundaries of blockchain innovation.
+				</p>
+				<!-- Two paragraphs for larger screens -->
+				<div class="hidden sm:block">
+					<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3 text-left">
+						Insights and updates from Sōnami on blockchain, AI, and emerging technologies.
+					</p>
+					<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed text-left">
+						Exploring decentralized innovation across multiple ecosystems, including Nervos CKB and other UTXO-based blockchains that continue to evolve and push forward the boundaries of blockchain innovation.
+					</p>
+				</div>
+			</div>
+
+			<!-- Quick Links - Takes up 1 column (1/4 width) -->
+			<div>
+				<h3 class="font-semibold content-text mb-3">Quick Links</h3>
+				<ul class="space-y-2 text-sm">
+					<li>
+						<a href="/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">All Posts</a>
+					</li>
+					<li>
+						<a href="https://sonami.cc" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Sōnami Home</a>
+					</li>
+					<li>
+						<a href="https://sonami.cc#contact" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contact Us</a>
+					</li>
+				</ul>
+			</div>
+
+			<!-- Topics - Takes up 1 column (1/4 width) -->
+			<div>
+				<h3 class="font-semibold content-text mb-3">Topics</h3>
+				<ul class="space-y-2 text-sm">
+					<li>
+						<a href="/tags/development/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Blockchain Development</a>
+					</li>
+					<li>
+						<a href="/tags/smart-contracts/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Smart Contracts</a>
+					</li>
+					<li>
+						<a href="/tags/nervos/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Nervos CKB</a>
+					</li>
+					<li>
+						<a href="/tags/mining/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Mining</a>
+					</li>
+					<li>
+						<a href="/tags/utxo/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">UTXO</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+
+		<!-- Copyright -->
+		<div class="text-center pt-6 border-t border-slate-200 dark:border-slate-800">
+			<p class="text-xs text-slate-500 dark:text-slate-500">
+				© 2025-2026 Sonami Inc. All rights reserved.
+			</p>
+		</div>
+	</div>
+</footer>
+
+	<!-- Theme Toggle Script -->
+	<script>
+		function toggleTheme() {
+			const currentTheme = localStorage.getItem('theme') || 'system';
+			const themes = ['system', 'light', 'dark'];
+			const currentIndex = themes.indexOf(currentTheme);
+			const nextTheme = themes[(currentIndex + 1) % themes.length];
+
+			localStorage.setItem('theme', nextTheme);
+			updateTheme();
+
+			// Update button text and logo
+			const button = document.getElementById('theme-toggle');
+			if (button) {
+				const icons = { system: '◐', light: '☀', dark: '☾' };
+				const titles = { system: 'System Theme', light: 'Light Theme', dark: 'Dark Theme' };
+				button.textContent = icons[nextTheme];
+				button.title = titles[nextTheme];
+			}
+		}
+
+		// Initialize button on page load
+		window.addEventListener('DOMContentLoaded', () => {
+			const button = document.getElementById('theme-toggle');
+			if (button) {
+				const currentTheme = localStorage.getItem('theme') || 'system';
+				const icons = { system: '◐', light: '☀', dark: '☾' };
+				const titles = { system: 'System Theme', light: 'Light Theme', dark: 'Dark Theme' };
+				button.textContent = icons[currentTheme];
+				button.title = titles[currentTheme];
+			}
+		});
+	</script>
+
+</body></html>

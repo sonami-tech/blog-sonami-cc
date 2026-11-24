@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="en" class="h-full"><head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Using the CKBHash Function in CKB Development | Sōnami Blog</title>
+	<meta name="description" content="Insights and updates from Sōnami - Where innovative technology meets creative brilliance">
+
+	<!-- CSS -->
+	<link rel="stylesheet" href="/assets/css/main.css">
+
+	<!-- Favicon -->
+	<link rel="icon" type="image/png" href="/favicon.png">
+
+	<!-- Theme Detection -->
+	<script>
+		// Apply theme to html element immediately to prevent flash
+		(function() {
+			const theme = localStorage.getItem('theme') || 'system';
+			const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+			if (isDark) {
+				document.documentElement.classList.add('dark');
+			}
+		})();
+
+		// Theme management: supports 'light', 'dark', or 'system'
+		function updateTheme() {
+			const theme = localStorage.getItem('theme') || 'system';
+			const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+			if (isDark) {
+				document.documentElement.classList.add('dark');
+				if (document.body) document.body.classList.add('dark');
+			} else {
+				document.documentElement.classList.remove('dark');
+				if (document.body) document.body.classList.remove('dark');
+			}
+
+			// Update logo if it exists
+			const logo = document.getElementById('sonami-logo');
+			if (logo) {
+				logo.src = isDark ? '/assets/images/sonami-logo-light-text.png' : '/assets/images/sonami-logo.png';
+			}
+		}
+
+		// Listen for system preference changes
+		window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateTheme);
+
+		// Apply theme once DOM is ready
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', updateTheme);
+		} else {
+			updateTheme();
+		}
+	</script>
+
+</head>
+<body class="min-h-full flex flex-col">
+	<header class="header-bg border-b border-visible">
+	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+		<div class="flex items-center justify-between py-3">
+			<!-- Site Logo/Title -->
+			<div class="flex-shrink-0">
+				<a href="/" class="font-semibold content-text text-lg">
+					Sōnami Blog
+				</a>
+			</div>
+
+			<!-- Theme Toggle -->
+			<button id="theme-toggle" onclick="toggleTheme()" class="theme-toggle cursor-pointer" aria-label="Toggle theme" title="System Theme">
+				◐
+			</button>
+		</div>
+	</div>
+</header>
+
+	<main class="flex-1">
+		
+<article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+	<header class="mb-8">
+		<h1 class="text-4xl font-bold content-text mb-4">
+			Using the CKBHash Function in CKB Development
+		</h1>
+		<div class="text-sm content-text mb-4">
+			
+			<div class="">
+				By Jordan Mack
+			</div>
+			
+			<div>
+				<time datetime="2026-09-15">
+					September 15, 2026
+				</time>
+				
+				<span class="">
+					• Updated <time datetime="2026-11-23">
+						November 23, 2026
+					</time>
+				</span>
+				
+			</div>
+		</div>
+		
+	</header>
+
+	<div class="prose prose-lg max-w-none">
+		<p>When building smart contracts on CKB you are free to use any cryptographic function that you wish to use. However, many of the system scripts and within the commonly used libraries rely on Blake2b.</p>
+<p>In this post we describe some of the specific CKB conventions on how to use it properly with the existing foundations. In most cases, you will rely on libraries that handle all of these details for you. However, advanced smart contract designs might benefit from understanding the specifics of how it is commonly used on CKB.</p>
+<div class="table-of-contents"><ul><li><a href="#the-ckb-blake2b-standard-(ckbhash)">The CKB Blake2b Standard (ckbhash)</a></li><li><a href="#common-uses-in-ckb">Common Uses in CKB</a><ul><li><a href="#1.-public-key-to-secp256k1-lock-arg-(blake160)">1. Public Key to Secp256k1 Lock Arg (Blake160)</a></li><li><a href="#2.-script-hash-calculation">2. Script Hash Calculation</a></li><li><a href="#3.-transaction-hashing">3. Transaction Hashing</a></li><li><a href="#4.-transaction-witness-hash">4. Transaction Witness Hash</a></li><li><a href="#5.-cell-data-hashing">5. Cell Data Hashing</a></li><li><a href="#6.-signing-message-construction">6. Signing Message Construction</a></li></ul></li><li><a href="#complete-example-with-ccc">Complete Example with CCC</a></li><li><a href="#further-reading">Further Reading</a></li></ul></div>
+<h2 id="the-ckb-blake2b-standard-(ckbhash)" tabindex="-1"><a class="header-anchor" href="#the-ckb-blake2b-standard-(ckbhash)"><span>The CKB Blake2b Standard (ckbhash)</span></a></h2>
+<p>Within the libraries you will find a function called "<strong>ckbhash</strong>". This is the a specific configuration of Blake2b:</p>
+<ul>
+<li><strong>Algorithm</strong>: blake2b-256 (outputs 32 bytes).</li>
+<li><strong>Personalization</strong>: "ckb-default-hash".</li>
+<li><strong>Common Variant</strong>: blake160 (blake2b-256 truncated to first 20 bytes (160 bits)).</li>
+</ul>
+<p>Blake2b-256 is always used for the ckbhash function. However, you will see some places that reference "blake160". This is still blake2b-256, but the hash hash been truncated to the first 20 byptes (160 bits).</p>
+<p><img src="/assets/images/posts/ckbhash/blake160-truncation.svg" alt="Ckbhash always outputs 32 bytes. Blake160 keeps the first 20 bytes and drops the last 12. Example: the ckbhash of a public key is c8328aabcd9b9e8e64fbc566c4385c3bdeb219d7c82c5c82651aa688cf6dee26. The first 20 bytes, c8328aabcd9b9e8e64fbc566c4385c3bdeb219d7, become the lock arg."></p>
+<p>The ckbhash function automatically applies the "ckb-default-hash" personalization, so you never need to manually configure the blake2b parameters when using library functions.</p>
+<h2 id="common-uses-in-ckb" tabindex="-1"><a class="header-anchor" href="#common-uses-in-ckb"><span>Common Uses in CKB</span></a></h2>
+<p>The ckbhash function is used throughout CKB for:</p>
+<ol>
+<li><strong>Secp256k1 Lock Arg (Blake160)</strong> - The Secp256k1 lock requires a ckbhash of the public key truncated to the first 20 bytes.</li>
+<li><strong>Script Hash Calculation</strong> - Hashing serialized script structures for identification.</li>
+<li><strong>Transaction Hashing</strong> - Creating transaction identifiers (excluding witnesses).</li>
+<li><strong>Transaction Witness Hash</strong> - Hashing the complete serialized transaction including witnesses for block headers.</li>
+<li><strong>Cell Data Hashing</strong> - Generating data hashes for type scripts and cell references.</li>
+<li><strong>Signing Message Construction</strong> - Creating the message to sign by hashing tx hash plus witness data.</li>
+</ol>
+<h3 id="1.-public-key-to-secp256k1-lock-arg-(blake160)" tabindex="-1"><a class="header-anchor" href="#1.-public-key-to-secp256k1-lock-arg-(blake160)"><span>1. Public Key to Secp256k1 Lock Arg (Blake160)</span></a></h3>
+<p>Converts an secp256k1 public key into the required arg for the commonly used secp256k1_blake160_sighash_all lock, which is used in most wallets.</p>
+<pre class="language-javascript"><code class="language-javascript"><span class="token keyword">import</span> <span class="token punctuation">{</span> SignerCkbPrivateKey<span class="token punctuation">,</span> ccc <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">"@ckb-ccc/core"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> signer <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">SignerCkbPrivateKey</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token class-name">ccc<span class="token punctuation">.</span>ClientPublicTestnet</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> privateKey<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> lockArg <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">await</span> signer<span class="token punctuation">.</span><span class="token function">getAddressObjSecp256k1</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span>script<span class="token punctuation">.</span>args<span class="token punctuation">;</span>  <span class="token comment">// Internally: ckbhash(publicKey).slice(0, 20)</span></code></pre>
+<h3 id="2.-script-hash-calculation" tabindex="-1"><a class="header-anchor" href="#2.-script-hash-calculation"><span>2. Script Hash Calculation</span></a></h3>
+<p>Generates a unique identifier for any script by hashing its serialized structure, which is used for script identification and locating cells.</p>
+<pre class="language-javascript"><code class="language-javascript"><span class="token keyword">import</span> <span class="token punctuation">{</span> Script <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">"@ckb-ccc/core"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> script <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Script</span><span class="token punctuation">(</span>
+	<span class="token string">"0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8"</span><span class="token punctuation">,</span>	<span class="token comment">// codeHash</span>
+	<span class="token string">"type"</span><span class="token punctuation">,</span>																	<span class="token comment">// hashType</span>
+	<span class="token string">"0xb39bbc0b3673c7d36450bc14cfcdad2d559c6c64"</span>							<span class="token comment">// args</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> scriptHash <span class="token operator">=</span> script<span class="token punctuation">.</span><span class="token function">hash</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">// Internally: ckbhash(molecule_encode(script))</span></code></pre>
+<h3 id="3.-transaction-hashing" tabindex="-1"><a class="header-anchor" href="#3.-transaction-hashing"><span>3. Transaction Hashing</span></a></h3>
+<p>Creates a unique identifier for transactions by hashing the raw transaction data, which excludes witnesses and is used for transaction references.</p>
+<pre class="language-javascript"><code class="language-javascript"><span class="token keyword">import</span> <span class="token punctuation">{</span> Transaction <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">"@ckb-ccc/core"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> tx <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Transaction</span><span class="token punctuation">(</span><span class="token comment">/* ... */</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> txHash <span class="token operator">=</span> tx<span class="token punctuation">.</span><span class="token function">hash</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">// Internally: ckbhash(molecule_encode(raw_transaction))</span></code></pre>
+<h3 id="4.-transaction-witness-hash" tabindex="-1"><a class="header-anchor" href="#4.-transaction-witness-hash"><span>4. Transaction Witness Hash</span></a></h3>
+<p>Computes the complete transaction hash including all witness data, which is used in block headers for the witness merkle tree.</p>
+<pre class="language-javascript"><code class="language-javascript"><span class="token keyword">import</span> <span class="token punctuation">{</span> Transaction <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">"@ckb-ccc/core"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> tx <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Transaction</span><span class="token punctuation">(</span><span class="token comment">/* ... */</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> witnessHash <span class="token operator">=</span> tx<span class="token punctuation">.</span><span class="token function">hashFull</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">// Internally: ckbhash(molecule_encode(full_transaction))</span></code></pre>
+<h3 id="5.-cell-data-hashing" tabindex="-1"><a class="header-anchor" href="#5.-cell-data-hashing"><span>5. Cell Data Hashing</span></a></h3>
+<p>Generates a hash of cell data content, which is used by type scripts for data integrity verification and locating cells.</p>
+<pre class="language-javascript"><code class="language-javascript"><span class="token keyword">import</span> <span class="token punctuation">{</span> HasherCkb <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">"@ckb-ccc/core"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> hasher <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">HasherCkb</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+hasher<span class="token punctuation">.</span><span class="token function">update</span><span class="token punctuation">(</span>cellData<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> dataHash <span class="token operator">=</span> hasher<span class="token punctuation">.</span><span class="token function">digest</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">// Internally: ckbhash(cellData)</span></code></pre>
+<h3 id="6.-signing-message-construction" tabindex="-1"><a class="header-anchor" href="#6.-signing-message-construction"><span>6. Signing Message Construction</span></a></h3>
+<p>Builds the final message to be signed by combining transaction hash with witness data, which ensures signatures cover the complete transaction context.</p>
+<pre class="language-javascript"><code class="language-javascript"><span class="token keyword">import</span> <span class="token punctuation">{</span> Signer <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">"@ckb-ccc/core"</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> signature <span class="token operator">=</span> <span class="token keyword">await</span> signer<span class="token punctuation">.</span><span class="token function">signTransaction</span><span class="token punctuation">(</span>tx<span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">// Internally: sign(ckbhash(txHash + witnessData))</span></code></pre>
+<h2 id="complete-example-with-ccc" tabindex="-1"><a class="header-anchor" href="#complete-example-with-ccc"><span>Complete Example with CCC</span></a></h2>
+<p>This example demonstrates the complete workflow from private key to script hash, showing how ckbhash is used at multiple stages: first to generate the blake160 lock arg from a public key, then to create a unique script identifier.</p>
+<pre class="language-javascript"><code class="language-javascript"><span class="token keyword">import</span> <span class="token punctuation">{</span> Script<span class="token punctuation">,</span> SignerCkbPrivateKey<span class="token punctuation">,</span> ccc <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">"@ckb-ccc/core"</span><span class="token punctuation">;</span>
+
+<span class="token comment">// Create signer from private key</span>
+<span class="token keyword">const</span> client <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">ccc<span class="token punctuation">.</span>ClientPublicTestnet</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> signer <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">SignerCkbPrivateKey</span><span class="token punctuation">(</span>client<span class="token punctuation">,</span> <span class="token string">"0xd00c06bfd800d27397002dca6fb0993d5ba6399b4238b2f29ee9deb97593d2bc"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// Get blake160 lock arg</span>
+<span class="token keyword">const</span> lockArg <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">await</span> signer<span class="token punctuation">.</span><span class="token function">getAddressObjSecp256k1</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span>script<span class="token punctuation">.</span>args<span class="token punctuation">;</span>
+
+<span class="token comment">// Create lock script</span>
+<span class="token keyword">const</span> lockScript <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Script</span><span class="token punctuation">(</span>
+	<span class="token string">"0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8"</span><span class="token punctuation">,</span>  <span class="token comment">// mainnet secp256k1</span>
+	<span class="token string">"type"</span><span class="token punctuation">,</span>
+	lockArg
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// Get script hash</span>
+<span class="token keyword">const</span> scriptHash <span class="token operator">=</span> lockScript<span class="token punctuation">.</span><span class="token function">hash</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<h2 id="further-reading" tabindex="-1"><a class="header-anchor" href="#further-reading"><span>Further Reading</span></a></h2>
+<ul>
+<li><strong><a href="https://docs.nervos.org/docs/how-tos/how-to-sign-a-tx">How to Sign a Transaction</a></strong> - Detailed explanation of transaction signing process.</li>
+<li><strong><a href="https://docs.nervos.org/docs/sdk-and-devtool/ccc">CCC Documentation</a></strong> - Official CCC usage guide.</li>
+<li><strong><a href="https://github.com/nervosnetwork/ckb-system-scripts">CKB System Scripts Repository</a></strong> - Source code for all CKB system scripts.</li>
+<li><strong><a href="https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0022-transaction-structure/0022-transaction-structure.md">CKB RFCs - Transaction Structure (RFC 0022)</a></strong> - Defines the official ckbhash function specification.</li>
+<li><strong><a href="https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0024-ckb-genesis-script-list/0024-ckb-genesis-script-list.md">CKB RFCs - Genesis Script List (RFC 0024)</a></strong> - Lists all system scripts including secp256k1_blake160_sighash_all.</li>
+</ul>
+
+	</div>
+
+	<footer class="mt-12 pt-8 border-t border-visible">
+		<div class="flex justify-between items-center">
+			<a href="/" class="link-blue font-medium">
+				← Back to posts
+			</a>
+		</div>
+	</footer>
+</article>
+	</main>
+
+	<footer class="footer-bg border-t border-visible mt-auto">
+	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+		<!-- Main Footer Content -->
+		<div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+			<!-- About Section - Takes up 2 columns (1/2 width) -->
+			<div class="md:col-span-2">
+				<h3 class="font-semibold content-text mb-3">About</h3>
+				<!-- Single paragraph for small screens -->
+				<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed text-justify sm:hidden">
+					Insights and updates from Sōnami on blockchain, AI, and emerging technologies. Exploring decentralized innovation across multiple ecosystems, including Nervos CKB and other UTXO-based blockchains that continue to evolve and push forward the boundaries of blockchain innovation.
+				</p>
+				<!-- Two paragraphs for larger screens -->
+				<div class="hidden sm:block">
+					<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3 text-left">
+						Insights and updates from Sōnami on blockchain, AI, and emerging technologies.
+					</p>
+					<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed text-left">
+						Exploring decentralized innovation across multiple ecosystems, including Nervos CKB and other UTXO-based blockchains that continue to evolve and push forward the boundaries of blockchain innovation.
+					</p>
+				</div>
+			</div>
+
+			<!-- Quick Links - Takes up 1 column (1/4 width) -->
+			<div>
+				<h3 class="font-semibold content-text mb-3">Quick Links</h3>
+				<ul class="space-y-2 text-sm">
+					<li>
+						<a href="/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">All Posts</a>
+					</li>
+					<li>
+						<a href="https://sonami.cc" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Sōnami Home</a>
+					</li>
+					<li>
+						<a href="https://sonami.cc#contact" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contact Us</a>
+					</li>
+				</ul>
+			</div>
+
+			<!-- Topics - Takes up 1 column (1/4 width) -->
+			<div>
+				<h3 class="font-semibold content-text mb-3">Topics</h3>
+				<ul class="space-y-2 text-sm">
+					<li>
+						<a href="/tags/development/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Blockchain Development</a>
+					</li>
+					<li>
+						<a href="/tags/smart-contracts/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Smart Contracts</a>
+					</li>
+					<li>
+						<a href="/tags/nervos/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Nervos CKB</a>
+					</li>
+					<li>
+						<a href="/tags/mining/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Mining</a>
+					</li>
+					<li>
+						<a href="/tags/utxo/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">UTXO</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+
+		<!-- Copyright -->
+		<div class="text-center pt-6 border-t border-slate-200 dark:border-slate-800">
+			<p class="text-xs text-slate-500 dark:text-slate-500">
+				© 2025-2026 Sonami Inc. All rights reserved.
+			</p>
+		</div>
+	</div>
+</footer>
+
+	<!-- Theme Toggle Script -->
+	<script>
+		function toggleTheme() {
+			const currentTheme = localStorage.getItem('theme') || 'system';
+			const themes = ['system', 'light', 'dark'];
+			const currentIndex = themes.indexOf(currentTheme);
+			const nextTheme = themes[(currentIndex + 1) % themes.length];
+
+			localStorage.setItem('theme', nextTheme);
+			updateTheme();
+
+			// Update button text and logo
+			const button = document.getElementById('theme-toggle');
+			if (button) {
+				const icons = { system: '◐', light: '☀', dark: '☾' };
+				const titles = { system: 'System Theme', light: 'Light Theme', dark: 'Dark Theme' };
+				button.textContent = icons[nextTheme];
+				button.title = titles[nextTheme];
+			}
+		}
+
+		// Initialize button on page load
+		window.addEventListener('DOMContentLoaded', () => {
+			const button = document.getElementById('theme-toggle');
+			if (button) {
+				const currentTheme = localStorage.getItem('theme') || 'system';
+				const icons = { system: '◐', light: '☀', dark: '☾' };
+				const titles = { system: 'System Theme', light: 'Light Theme', dark: 'Dark Theme' };
+				button.textContent = icons[currentTheme];
+				button.title = titles[currentTheme];
+			}
+		});
+	</script>
+
+</body></html>
