@@ -52,7 +52,7 @@ If one family falls, the other still guards the funds.
 
 ## The Proof Is On-Chain
 
-The lock is [deployed on the CKB testnet](https://explorer.ckbdev.com/tx/0x8ace5598c3db2a59b0e3a831b28f545e20549c26b36414e278b46cd53b5a211d?network=Testnet%20Archive). These transactions come from four test wallets:
+The lock is [deployed on the CKB testnet](https://explorer.ckbdev.com/tx/0x8ace5598c3db2a59b0e3a831b28f545e20549c26b36414e278b46cd53b5a211d?network=Testnet%20Archive), and the [source code](https://github.com/jordanmack/ckb-hybrid-pq-lock) is public. These transactions come from four test wallets:
 
 | Example | Transaction | What It Shows |
 |---|---|---|
