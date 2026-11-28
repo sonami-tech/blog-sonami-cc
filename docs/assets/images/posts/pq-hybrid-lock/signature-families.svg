@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 486" role="img" aria-labelledby="title desc">
+  <title id="title">Post-Quantum Signature Families</title>
+  <desc id="desc">Post-quantum signature schemes are grouped by the family of math they use. 20 schemes are broken: GGH, NTRUSign, EagleSign, EHT, HAWK, SFLASH, HFE, Rainbow, GeMSS, HPPC, DME-Sign, 3WISE, VOX, RaCoSS, pqsigRM, FuLeeca, WalnutDSA, KAZ-Sign, Xifrat, and eMLE-Sig. 31 schemes are still standing. Our lock uses HAETAE from the lattice family and QR-UOV from the multivariate family.</desc>
+  <style>
+    text { font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; }
+    .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .fam { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    .pill { font-size: 11px; font-weight: 700; }
+  </style>
+  <rect width="520" height="486" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text class="title" x="24" y="40">Post-Quantum Signature Families</text>
+  <rect x="24" y="58" width="80" height="20" rx="4" fill="#0891b2"/><text class="fam" x="64.0" y="72">Hash-Based</text>
+  <rect x="111" y="58" width="81" height="20" rx="10" fill="#e1f2f6" stroke="#77c2d5" stroke-width="1.25"/><circle cx="121" cy="68.0" r="3.5" fill="#16a34a"/><text class="pill" x="129" y="72" fill="#0891b2">SPHINCS+</text>
+  <rect x="197" y="58" width="57" height="20" rx="10" fill="#e1f2f6" stroke="#77c2d5" stroke-width="1.25"/><circle cx="207" cy="68.0" r="3.5" fill="#16a34a"/><text class="pill" x="215" y="72" fill="#0891b2">XMSS</text>
+  <rect x="259" y="58" width="50" height="20" rx="10" fill="#e1f2f6" stroke="#77c2d5" stroke-width="1.25"/><circle cx="269" cy="68.0" r="3.5" fill="#16a34a"/><text class="pill" x="277" y="72" fill="#0891b2">LMS</text>
+  <rect x="314" y="58" width="87" height="20" rx="10" fill="#e1f2f6" stroke="#77c2d5" stroke-width="1.25"/><circle cx="324" cy="68.0" r="3.5" fill="#16a34a"/><text class="pill" x="332" y="72" fill="#0891b2">SPHINCS-α</text>
+  <rect x="406" y="58" width="87" height="20" rx="10" fill="#e1f2f6" stroke="#77c2d5" stroke-width="1.25"/><circle cx="416" cy="68.0" r="3.5" fill="#16a34a"/><text class="pill" x="424" y="72" fill="#0891b2">Ascon-Sign</text>
+  <rect x="24" y="90" width="55" height="20" rx="4" fill="#7c3aed"/><text class="fam" x="51.5" y="104">Lattice</text>
+  <rect x="86" y="90" width="52" height="20" rx="10" fill="#efe7fd" stroke="#b793f5" stroke-width="1.25"/><circle cx="96" cy="100.0" r="3.5" fill="#dc2626"/><text class="pill" x="104" y="104" fill="#7c3aed">GGH</text>
+  <rect x="143" y="90" width="80" height="20" rx="10" fill="#efe7fd" stroke="#b793f5" stroke-width="1.25"/><circle cx="153" cy="100.0" r="3.5" fill="#dc2626"/><text class="pill" x="161" y="104" fill="#7c3aed">NTRUSign</text>
+  <rect x="228" y="90" width="79" height="20" rx="10" fill="#efe7fd" stroke="#b793f5" stroke-width="1.25"/><circle cx="238" cy="100.0" r="3.5" fill="#dc2626"/><text class="pill" x="246" y="104" fill="#7c3aed">EagleSign</text>
+  <rect x="312" y="90" width="48" height="20" rx="10" fill="#efe7fd" stroke="#b793f5" stroke-width="1.25"/><circle cx="322" cy="100.0" r="3.5" fill="#dc2626"/><text class="pill" x="330" y="104" fill="#7c3aed">EHT</text>
+  <rect x="365" y="90" width="62" height="20" rx="10" fill="#efe7fd" stroke="#b793f5" stroke-width="1.25"/><circle cx="375" cy="100.0" r="3.5" fill="#dc2626"/><text class="pill" x="383" y="104" fill="#7c3aed">HAWK</text>
+  <rect x="24" y="114" width="70" height="20" rx="10" fill="#efe7fd" stroke="#b793f5" stroke-width="1.25"/><circle cx="34" cy="124.0" r="3.5" fill="#16a34a"/><text class="pill" x="42" y="128" fill="#7c3aed">ML-DSA</text>
+  <rect x="99" y="114" width="64" height="20" rx="10" fill="#efe7fd" stroke="#b793f5" stroke-width="1.25"/><circle cx="109" cy="124.0" r="3.5" fill="#16a34a"/><text class="pill" x="117" y="128" fill="#7c3aed">Falcon</text>
+  <rect x="168" y="114" width="75" height="20" rx="10" fill="#efe7fd" stroke="#b793f5" stroke-width="1.25"/><circle cx="178" cy="124.0" r="3.5" fill="#16a34a"/><text class="pill" x="186" y="128" fill="#7c3aed">Raccoon</text>
+  <rect x="248" y="114" width="56" height="20" rx="10" fill="#efe7fd" stroke="#b793f5" stroke-width="1.25"/><circle cx="258" cy="124.0" r="3.5" fill="#16a34a"/><text class="pill" x="266" y="128" fill="#7c3aed">HuFu</text>
+  <rect x="309" y="114" width="76" height="20" rx="10" fill="#efe7fd" stroke="#b793f5" stroke-width="1.25"/><circle cx="319" cy="124.0" r="3.5" fill="#16a34a"/><text class="pill" x="327" y="128" fill="#7c3aed">Squirrels</text>
+  <rect x="390" y="114" width="82" height="20" rx="10" fill="#efe7fd" stroke="#0f172a" stroke-width="2"/><circle cx="400" cy="124.0" r="3.5" fill="#16a34a"/><text class="pill" x="408" y="128" fill="#7c3aed">HAETAE</text><path d="M456,123 v-1.5 a2.5,2.5 0 0 1 5,0 v1.5" fill="none" stroke="#0f172a" stroke-width="1.6"/><rect x="454" y="123" width="9" height="6.5" rx="1.5" fill="#0f172a"/>
+  <rect x="24" y="146" width="84" height="20" rx="4" fill="#0284c7"/><text class="fam" x="66.0" y="160">Multivariate</text>
+  <rect x="115" y="146" width="68" height="20" rx="10" fill="#e1f0f8" stroke="#74bbe0" stroke-width="1.25"/><circle cx="125" cy="156.0" r="3.5" fill="#dc2626"/><text class="pill" x="133" y="160" fill="#0284c7">SFLASH</text>
+  <rect x="188" y="146" width="48" height="20" rx="10" fill="#e1f0f8" stroke="#74bbe0" stroke-width="1.25"/><circle cx="198" cy="156.0" r="3.5" fill="#dc2626"/><text class="pill" x="206" y="160" fill="#0284c7">HFE</text>
+  <rect x="241" y="146" width="75" height="20" rx="10" fill="#e1f0f8" stroke="#74bbe0" stroke-width="1.25"/><circle cx="251" cy="156.0" r="3.5" fill="#dc2626"/><text class="pill" x="259" y="160" fill="#0284c7">Rainbow</text>
+  <rect x="321" y="146" width="65" height="20" rx="10" fill="#e1f0f8" stroke="#74bbe0" stroke-width="1.25"/><circle cx="331" cy="156.0" r="3.5" fill="#dc2626"/><text class="pill" x="339" y="160" fill="#0284c7">GeMSS</text>
+  <rect x="391" y="146" width="57" height="20" rx="10" fill="#e1f0f8" stroke="#74bbe0" stroke-width="1.25"/><circle cx="401" cy="156.0" r="3.5" fill="#dc2626"/><text class="pill" x="409" y="160" fill="#0284c7">HPPC</text>
+  <rect x="24" y="170" width="78" height="20" rx="10" fill="#e1f0f8" stroke="#74bbe0" stroke-width="1.25"/><circle cx="34" cy="180.0" r="3.5" fill="#dc2626"/><text class="pill" x="42" y="184" fill="#0284c7">DME-Sign</text>
+  <rect x="107" y="170" width="61" height="20" rx="10" fill="#e1f0f8" stroke="#74bbe0" stroke-width="1.25"/><circle cx="117" cy="180.0" r="3.5" fill="#dc2626"/><text class="pill" x="125" y="184" fill="#0284c7">3WISE</text>
+  <rect x="173" y="170" width="51" height="20" rx="10" fill="#e1f0f8" stroke="#74bbe0" stroke-width="1.25"/><circle cx="183" cy="180.0" r="3.5" fill="#dc2626"/><text class="pill" x="191" y="184" fill="#0284c7">VOX</text>
+  <rect x="229" y="170" width="52" height="20" rx="10" fill="#e1f0f8" stroke="#74bbe0" stroke-width="1.25"/><circle cx="239" cy="180.0" r="3.5" fill="#16a34a"/><text class="pill" x="247" y="184" fill="#0284c7">UOV</text>
+  <rect x="286" y="170" width="62" height="20" rx="10" fill="#e1f0f8" stroke="#74bbe0" stroke-width="1.25"/><circle cx="296" cy="180.0" r="3.5" fill="#16a34a"/><text class="pill" x="304" y="184" fill="#0284c7">MAYO</text>
+  <rect x="353" y="170" width="67" height="20" rx="10" fill="#e1f0f8" stroke="#74bbe0" stroke-width="1.25"/><circle cx="363" cy="180.0" r="3.5" fill="#16a34a"/><text class="pill" x="371" y="184" fill="#0284c7">SNOVA</text>
+  <rect x="425" y="170" width="58" height="20" rx="10" fill="#e1f0f8" stroke="#74bbe0" stroke-width="1.25"/><circle cx="435" cy="180.0" r="3.5" fill="#16a34a"/><text class="pill" x="443" y="184" fill="#0284c7">PROV</text>
+  <rect x="24" y="194" width="58" height="20" rx="10" fill="#e1f0f8" stroke="#74bbe0" stroke-width="1.25"/><circle cx="34" cy="204.0" r="3.5" fill="#16a34a"/><text class="pill" x="42" y="208" fill="#0284c7">TUOV</text>
+  <rect x="87" y="194" width="64" height="20" rx="10" fill="#e1f0f8" stroke="#74bbe0" stroke-width="1.25"/><circle cx="97" cy="204.0" r="3.5" fill="#16a34a"/><text class="pill" x="105" y="208" fill="#0284c7">Biscuit</text>
+  <rect x="156" y="194" width="84" height="20" rx="10" fill="#e1f0f8" stroke="#0f172a" stroke-width="2"/><circle cx="166" cy="204.0" r="3.5" fill="#16a34a"/><text class="pill" x="174" y="208" fill="#0284c7">QR-UOV</text><path d="M224,203 v-1.5 a2.5,2.5 0 0 1 5,0 v1.5" fill="none" stroke="#0f172a" stroke-width="1.6"/><rect x="222" y="203" width="9" height="6.5" rx="1.5" fill="#0f172a"/>
+  <rect x="24" y="226" width="81" height="20" rx="4" fill="#c026d3"/><text class="fam" x="64.5" y="240">Code-Based</text>
+  <rect x="112" y="226" width="68" height="20" rx="10" fill="#f7e5fa" stroke="#dc88e7" stroke-width="1.25"/><circle cx="122" cy="236.0" r="3.5" fill="#dc2626"/><text class="pill" x="130" y="240" fill="#c026d3">RaCoSS</text>
+  <rect x="185" y="226" width="73" height="20" rx="10" fill="#f7e5fa" stroke="#dc88e7" stroke-width="1.25"/><circle cx="195" cy="236.0" r="3.5" fill="#dc2626"/><text class="pill" x="203" y="240" fill="#c026d3">pqsigRM</text>
+  <rect x="263" y="226" width="74" height="20" rx="10" fill="#f7e5fa" stroke="#dc88e7" stroke-width="1.25"/><circle cx="273" cy="236.0" r="3.5" fill="#dc2626"/><text class="pill" x="281" y="240" fill="#c026d3">FuLeeca</text>
+  <rect x="342" y="226" width="63" height="20" rx="10" fill="#f7e5fa" stroke="#dc88e7" stroke-width="1.25"/><circle cx="352" cy="236.0" r="3.5" fill="#16a34a"/><text class="pill" x="360" y="240" fill="#c026d3">CROSS</text>
+  <rect x="410" y="226" width="52" height="20" rx="10" fill="#f7e5fa" stroke="#dc88e7" stroke-width="1.25"/><circle cx="420" cy="236.0" r="3.5" fill="#16a34a"/><text class="pill" x="428" y="240" fill="#c026d3">LESS</text>
+  <rect x="24" y="250" width="58" height="20" rx="10" fill="#f7e5fa" stroke="#dc88e7" stroke-width="1.25"/><circle cx="34" cy="260.0" r="3.5" fill="#16a34a"/><text class="pill" x="42" y="264" fill="#c026d3">MEDS</text>
+  <rect x="87" y="250" width="59" height="20" rx="10" fill="#f7e5fa" stroke="#dc88e7" stroke-width="1.25"/><circle cx="97" cy="260.0" r="3.5" fill="#16a34a"/><text class="pill" x="105" y="264" fill="#c026d3">Wave</text>
+  <rect x="24" y="282" width="110" height="20" rx="4" fill="#d97706"/><text class="fam" x="79.0" y="296">MPC-in-the-Head</text>
+  <rect x="141" y="282" width="66" height="20" rx="10" fill="#faefe1" stroke="#eab476" stroke-width="1.25"/><circle cx="151" cy="292.0" r="3.5" fill="#16a34a"/><text class="pill" x="159" y="296" fill="#d97706">MQOM</text>
+  <rect x="212" y="282" width="58" height="20" rx="10" fill="#faefe1" stroke="#eab476" stroke-width="1.25"/><circle cx="222" cy="292.0" r="3.5" fill="#16a34a"/><text class="pill" x="230" y="296" fill="#d97706">SDitH</text>
+  <rect x="275" y="282" width="65" height="20" rx="10" fill="#faefe1" stroke="#eab476" stroke-width="1.25"/><circle cx="285" cy="292.0" r="3.5" fill="#16a34a"/><text class="pill" x="293" y="296" fill="#d97706">Mirath</text>
+  <rect x="345" y="282" width="55" height="20" rx="10" fill="#faefe1" stroke="#eab476" stroke-width="1.25"/><circle cx="355" cy="292.0" r="3.5" fill="#16a34a"/><text class="pill" x="363" y="296" fill="#d97706">PERK</text>
+  <rect x="405" y="282" width="56" height="20" rx="10" fill="#faefe1" stroke="#eab476" stroke-width="1.25"/><circle cx="415" cy="292.0" r="3.5" fill="#16a34a"/><text class="pill" x="423" y="296" fill="#d97706">RYDE</text>
+  <rect x="24" y="314" width="76" height="20" rx="4" fill="#64748b"/><text class="fam" x="62.0" y="328">Symmetric</text>
+  <rect x="107" y="314" width="60" height="20" rx="10" fill="#eceef1" stroke="#aab3bf" stroke-width="1.25"/><circle cx="117" cy="324.0" r="3.5" fill="#16a34a"/><text class="pill" x="125" y="328" fill="#64748b">Picnic</text>
+  <rect x="172" y="314" width="62" height="20" rx="10" fill="#eceef1" stroke="#aab3bf" stroke-width="1.25"/><circle cx="182" cy="324.0" r="3.5" fill="#16a34a"/><text class="pill" x="190" y="328" fill="#64748b">AIMer</text>
+  <rect x="239" y="314" width="60" height="20" rx="10" fill="#eceef1" stroke="#aab3bf" stroke-width="1.25"/><circle cx="249" cy="324.0" r="3.5" fill="#16a34a"/><text class="pill" x="257" y="328" fill="#64748b">FAEST</text>
+  <rect x="24" y="346" width="58" height="20" rx="4" fill="#ea580c"/><text class="fam" x="53.0" y="360">Isogeny</text>
+  <rect x="89" y="346" width="68" height="20" rx="10" fill="#fcebe2" stroke="#f3a379" stroke-width="1.25"/><circle cx="99" cy="356.0" r="3.5" fill="#16a34a"/><text class="pill" x="107" y="360" fill="#ea580c">SQIsign</text>
+  <rect x="24" y="378" width="49" height="20" rx="4" fill="#78716c"/><text class="fam" x="48.5" y="392">Other</text>
+  <rect x="80" y="378" width="90" height="20" rx="10" fill="#efeeed" stroke="#b5b1ae" stroke-width="1.25"/><circle cx="90" cy="388.0" r="3.5" fill="#dc2626"/><text class="pill" x="98" y="392" fill="#78716c">WalnutDSA</text>
+  <rect x="175" y="378" width="75" height="20" rx="10" fill="#efeeed" stroke="#b5b1ae" stroke-width="1.25"/><circle cx="185" cy="388.0" r="3.5" fill="#dc2626"/><text class="pill" x="193" y="392" fill="#78716c">KAZ-Sign</text>
+  <rect x="255" y="378" width="59" height="20" rx="10" fill="#efeeed" stroke="#b5b1ae" stroke-width="1.25"/><circle cx="265" cy="388.0" r="3.5" fill="#dc2626"/><text class="pill" x="273" y="392" fill="#78716c">Xifrat</text>
+  <rect x="319" y="378" width="76" height="20" rx="10" fill="#efeeed" stroke="#b5b1ae" stroke-width="1.25"/><circle cx="329" cy="388.0" r="3.5" fill="#dc2626"/><text class="pill" x="337" y="392" fill="#78716c">eMLE-Sig</text>
+  <rect x="400" y="378" width="63" height="20" rx="10" fill="#efeeed" stroke="#b5b1ae" stroke-width="1.25"/><circle cx="410" cy="388.0" r="3.5" fill="#16a34a"/><text class="pill" x="418" y="392" fill="#78716c">ALTEQ</text>
+  <rect x="24" y="402" width="66" height="20" rx="10" fill="#efeeed" stroke="#b5b1ae" stroke-width="1.25"/><circle cx="34" cy="412.0" r="3.5" fill="#16a34a"/><text class="pill" x="42" y="416" fill="#78716c">PREON</text>
+  <line x1="24" y1="436" x2="496" y2="436" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="24" y="448" width="68" height="20" rx="10" fill="#e9ebed" stroke="#9aa2ac" stroke-width="1.25"/><circle cx="34" cy="458.0" r="3.5" fill="#dc2626"/><text class="pill" x="42" y="462" fill="#475569">Broken</text>
+  <rect x="102" y="448" width="76" height="20" rx="10" fill="#e9ebed" stroke="#9aa2ac" stroke-width="1.25"/><circle cx="112" cy="458.0" r="3.5" fill="#16a34a"/><text class="pill" x="120" y="462" fill="#475569">Standing</text>
+  <rect x="188" y="448" width="104" height="20" rx="10" fill="#e9ebed" stroke="#0f172a" stroke-width="2"/><circle cx="198" cy="458.0" r="3.5" fill="#16a34a"/><text class="pill" x="206" y="462" fill="#475569">In Our Lock</text><path d="M276,457 v-1.5 a2.5,2.5 0 0 1 5,0 v1.5" fill="none" stroke="#0f172a" stroke-width="1.6"/><rect x="274" y="457" width="9" height="6.5" rx="1.5" fill="#0f172a"/>
+</svg>
