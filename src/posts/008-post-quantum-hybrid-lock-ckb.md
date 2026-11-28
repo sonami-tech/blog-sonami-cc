@@ -77,4 +77,6 @@ AI still makes mistakes. Human review matters for anything secure. However, the 
 
 AI is quickly becoming the normal way to write code. Soon it will write code better than any human, and the formality of human code review will eventually disappear entirely.
 
+If a crisis arises, the power to act for yourself and stand apart becomes your strongest asset. Attackers want the biggest payout, so they naturally take aim at the majority. Using your own custom lock moves you out of their crosshairs.
+
 Today, it's a drill. On Q-Day, it's how you save yourself.
