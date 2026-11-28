@@ -3,7 +3,7 @@
 title: "Q-Day: A Worst-Case Analysis of Crypto Agility"
 slug: "post-quantum-hybrid-lock-ckb"
 permalink: /posts/{{ slug }}/
-date: 2026-11-26
+date: 2026-11-28
 layout: layouts/post.njk
 
 # STANDARD FIELDS
