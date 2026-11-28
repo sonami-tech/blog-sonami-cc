@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="en" class="h-full"><head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Q-Day: A Worst-Case Analysis of Crypto Agility | Sōnami Blog</title>
+	<meta name="description" content="Insights and updates from Sōnami - Where innovative technology meets creative brilliance">
+
+	<!-- CSS -->
+	<link rel="stylesheet" href="/assets/css/main.css">
+
+	<!-- Favicon -->
+	<link rel="icon" type="image/png" href="/favicon.png">
+
+	<!-- Theme Detection -->
+	<script>
+		// Apply theme to html element immediately to prevent flash
+		(function() {
+			const theme = localStorage.getItem('theme') || 'system';
+			const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+			if (isDark) {
+				document.documentElement.classList.add('dark');
+			}
+		})();
+
+		// Theme management: supports 'light', 'dark', or 'system'
+		function updateTheme() {
+			const theme = localStorage.getItem('theme') || 'system';
+			const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+			if (isDark) {
+				document.documentElement.classList.add('dark');
+				if (document.body) document.body.classList.add('dark');
+			} else {
+				document.documentElement.classList.remove('dark');
+				if (document.body) document.body.classList.remove('dark');
+			}
+
+			// Update logo if it exists
+			const logo = document.getElementById('sonami-logo');
+			if (logo) {
+				logo.src = isDark ? '/assets/images/sonami-logo-light-text.png' : '/assets/images/sonami-logo.png';
+			}
+		}
+
+		// Listen for system preference changes
+		window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateTheme);
+
+		// Apply theme once DOM is ready
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', updateTheme);
+		} else {
+			updateTheme();
+		}
+	</script>
+
+</head>
+<body class="min-h-full flex flex-col">
+	<header class="header-bg border-b border-visible">
+	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+		<div class="flex items-center justify-between py-3">
+			<!-- Site Logo/Title -->
+			<div class="flex-shrink-0">
+				<a href="/" class="font-semibold content-text text-lg">
+					Sōnami Blog
+				</a>
+			</div>
+
+			<!-- Theme Toggle -->
+			<button id="theme-toggle" onclick="toggleTheme()" class="theme-toggle cursor-pointer" aria-label="Toggle theme" title="System Theme">
+				◐
+			</button>
+		</div>
+	</div>
+</header>
+
+	<main class="flex-1">
+		
+<article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+	<header class="mb-8">
+		<h1 class="text-4xl font-bold content-text mb-4">
+			Q-Day: A Worst-Case Analysis of Crypto Agility
+		</h1>
+		<div class="text-sm content-text mb-4">
+			
+			<div class="">
+				By Jordan Mack
+			</div>
+			
+			<div>
+				<time datetime="2026-11-26">
+					November 26, 2026
+				</time>
+				
+			</div>
+		</div>
+		
+	</header>
+
+	<div class="prose prose-lg max-w-none">
+		<p>Cryptography has a finite lifespan. <a href="https://iacr.org/cryptodb/data/paper.php?pubkey=1739">Merkle-Hellman</a>, <a href="https://www.eff.org/press/releases/eff-des-cracker-machine-brings-honesty-crypto-debate">DES</a>, <a href="https://cims.nyu.edu/~regev/papers/gghattack.pdf">GGH</a>, <a href="https://eprint.iacr.org/2007/141">SFLASH</a>, <a href="https://www.win.tue.nl/hashclash/rogue-ca/">MD5</a>, <a href="https://arstechnica.com/information-technology/2009/12/one-leg-of-gsm-encryption-cracked-cell-industry-unimpressed/">A5/1</a>, <a href="https://www.cs.cornell.edu/people/egs/615/rc4_ksaproc.pdf">RC4</a>, <a href="https://security.googleblog.com/2017/02/announcing-first-sha1-collision.html">SHA-1</a>, <a href="https://eprint.iacr.org/2022/214">Rainbow</a>, and <a href="https://www.quantamagazine.org/post-quantum-cryptography-scheme-is-cracked-on-a-laptop-20220824/">SIKE</a> were all trusted, and all broken. This is normal. Now AI is speeding it up. Claude Mythos Preview <a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses">found a new attack on HAWK</a>, and the Ethereum Foundation <a href="https://blog.ethereum.org/2026/11/23/pqai-0">calls AI "a more urgent risk"</a> than quantum computers.</p>
+<p><img src="/assets/images/posts/pq-hybrid-lock/breaks-timeline.svg" alt="A timeline shows when well-known ciphers and algorithms were broken. Caesar broke around 850. Vigenère broke in 1863. Enigma broke in 1932. Merkle-Hellman broke in 1982. MD4 broke in 1995. DES broke in 1998. RSA-512 broke in 1999. RC4 broke in 2001. HFE broke in 2003. SHA-0 broke in 2004. GGH signatures broke in 2006. SFLASH broke in 2007. MD5 broke in 2008. A5/1 broke in 2009. Logjam broke 512-bit Diffie-Hellman in 2015. SHA-1 broke in 2017. Rainbow and SIKE both broke in 2022. HAWK was withdrawn in 2026 after a new attack."></p>
+<p>Picture the worst case. A whole class of algorithms breaks at once. Call it Q-Day, whether quantum computers or AI get there first. Reports of drained wallets pour in. You can do nothing, because blockchains all need a hard fork to change their cryptography. You are powerless, waiting for others to save you.</p>
+<p>CKB is the only blockchain that's different. The lock that controls your address is just a smart contract. Anyone can deploy a new one and move their funds to it, with no fork and no vote.</p>
+<p>So let's run a drill. What can one person with an AI account do on Q-Day?</p>
+<div class="table-of-contents"><ul><li><a href="#the-drill">The Drill</a></li><li><a href="#why-two-signatures">Why Two Signatures</a></li><li><a href="#the-proof-is-on-chain">The Proof Is On-Chain</a></li><li><a href="#this-is-only-a-drill...-for-now">This Is Only a Drill... For Now</a></li></ul></div>
+<h2 id="the-drill" tabindex="-1"><a class="header-anchor" href="#the-drill"><span>The Drill</span></a></h2>
+<p>The goal is simple: build a brand new lock, with signature schemes that no other blockchain uses, and prove it works on a live network.</p>
+<p>We choose two post-quantum schemes from unrelated classes, <strong>HAETAE-5</strong> and <strong>QR-UOV</strong>, then let AI take over. In only <strong>1 hour, 8 minutes, and 48 seconds</strong>, it writes the lock, tests it, deploys it, and sends real transactions.</p>
+<p>In about an hour, two brand new signature schemes are live on a public network.</p>
+<p>We go one step further with formal verification of the lock's core rules, which takes another 2 hours and 18 minutes. A panel of different models then reviews the code and signs off.</p>
+<h2 id="why-two-signatures" tabindex="-1"><a class="header-anchor" href="#why-two-signatures"><span>Why Two Signatures</span></a></h2>
+<p>Post-quantum math is young, and many schemes have already fallen. Our lock opens only when <strong>both</strong> signatures are valid.</p>
+<p><img src="/assets/images/posts/pq-hybrid-lock/signature-families.svg" alt="Post-quantum signature schemes are grouped by the family of math they use. 20 schemes are broken: GGH, NTRUSign, EagleSign, EHT, HAWK, SFLASH, HFE, Rainbow, GeMSS, HPPC, DME-Sign, 3WISE, VOX, RaCoSS, pqsigRM, FuLeeca, WalnutDSA, KAZ-Sign, Xifrat, and eMLE-Sig. 31 schemes are still standing. Our lock uses HAETAE from the lattice family and QR-UOV from the multivariate family."></p>
+<ul>
+<li><strong>HAETAE-5</strong> is a lattice scheme that won the Korean post-quantum competition (KpqC).</li>
+<li><strong>QR-UOV</strong> is a multivariate scheme in round 3 of NIST's additional signature process.</li>
+</ul>
+<p>If one family falls, the other still guards the funds.</p>
+<h2 id="the-proof-is-on-chain" tabindex="-1"><a class="header-anchor" href="#the-proof-is-on-chain"><span>The Proof Is On-Chain</span></a></h2>
+<p>The lock is <a href="https://explorer.ckbdev.com/tx/0x8ace5598c3db2a59b0e3a831b28f545e20549c26b36414e278b46cd53b5a211d?network=Testnet%20Archive">deployed on the CKB testnet</a>. These transactions come from four test wallets:</p>
+<div style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th>Example</th>
+<th>Transaction</th>
+<th>What It Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basic Transfer</td>
+<td><a href="https://explorer.ckbdev.com/tx/0x566b9adc9db439fa2e5d537602edf5d037709bf8c2c0fa0a4d6901bf56ebba8d?network=Testnet%20Archive"><code>0x566b9adc…ebba8d</code></a></td>
+<td>Alice pays 500 CKB to Carol.</td>
+</tr>
+<tr>
+<td>Basic Transfer</td>
+<td><a href="https://explorer.ckbdev.com/tx/0xe9820479547277b4b2c7a4a880141d0c80c9b8e5194420c84c54cdaf0b5b5951?network=Testnet%20Archive"><code>0xe9820479…5b5951</code></a></td>
+<td>Carol spends the cell she received from Alice.</td>
+</tr>
+<tr>
+<td>Several Inputs, One Address</td>
+<td><a href="https://explorer.ckbdev.com/tx/0x81597bd4ab0e70edd01818aa4eb15c1cd02268443be7852bea6f958f300ffcca?network=Testnet%20Archive"><code>0x81597bd4…0ffcca</code></a></td>
+<td>Alice spends 3 cells with one pair of signatures.</td>
+</tr>
+<tr>
+<td>Several Inputs, One Address</td>
+<td><a href="https://explorer.ckbdev.com/tx/0x1b417dcb8ba297d816fdf8fb29611ee2882d79fd07a312c54f1fe95b6c8dbd1f?network=Testnet%20Archive"><code>0x1b417dcb…8dbd1f</code></a></td>
+<td>Dave spends 3 cells with one pair of signatures.</td>
+</tr>
+<tr>
+<td>Two Hybrid Addresses</td>
+<td><a href="https://explorer.ckbdev.com/tx/0xa1486b2bbb9f908219f3c5fd06a7b876fb9e719fda741e6565d4cf5b521d1bb9?network=Testnet%20Archive"><code>0xa1486b2b…1d1bb9</code></a></td>
+<td>Bob and Carol sign together.</td>
+</tr>
+<tr>
+<td>Two Hybrid Addresses</td>
+<td><a href="https://explorer.ckbdev.com/tx/0xc9788d7c57087c4d383122346833150f6224f9bcae288f7cba9fd2bf0458c8b4?network=Testnet%20Archive"><code>0xc9788d7c…58c8b4</code></a></td>
+<td>Alice and Dave sign together.</td>
+</tr>
+<tr>
+<td>Mixed with secp256k1</td>
+<td><a href="https://explorer.ckbdev.com/tx/0x85b47c2d981113250c788ffc693bc497b1a84e439cbe26134c8b5312725c1b0e?network=Testnet%20Archive"><code>0x85b47c2d…5c1b0e</code></a></td>
+<td>Bob's hybrid input pays with a secp256k1 input.</td>
+</tr>
+<tr>
+<td>Mixed with secp256k1</td>
+<td><a href="https://explorer.ckbdev.com/tx/0x2dbf0ddf7c1b806602356543a537b14e44ff15b414f658f0abca9da9ed2731b3?network=Testnet%20Archive"><code>0x2dbf0ddf…2731b3</code></a></td>
+<td>The same mix in the other order, with Carol.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each spend has a transaction fee of less than a millionth of a dollar at the current exchange rate.</p>
+<h2 id="this-is-only-a-drill...-for-now" tabindex="-1"><a class="header-anchor" href="#this-is-only-a-drill...-for-now"><span>This Is Only a Drill... For Now</span></a></h2>
+<p>The rate of AI discoveries is accelerating, and it's rewriting our understanding of math and computing. Some of our major pillars will fall.</p>
+<p>This is just a test. We would not use this lock on real funds today. It exists to prove what is possible.</p>
+<p>AI still makes mistakes. Human review matters for anything secure. However, the writing is on the wall.</p>
+<p>AI is quickly becoming the normal way to write code. Soon it will write code better than any human, and the formality of human code review will eventually disappear entirely.</p>
+<p>Today, it's a drill. On Q-Day, it's how you save yourself.</p>
+
+	</div>
+
+	<footer class="mt-12 pt-8 border-t border-visible">
+		<div class="flex justify-between items-center">
+			<a href="/" class="link-blue font-medium">
+				← Back to posts
+			</a>
+		</div>
+	</footer>
+</article>
+	</main>
+
+	<footer class="footer-bg border-t border-visible mt-auto">
+	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+		<!-- Main Footer Content -->
+		<div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+			<!-- About Section - Takes up 2 columns (1/2 width) -->
+			<div class="md:col-span-2">
+				<h3 class="font-semibold content-text mb-3">About</h3>
+				<!-- Single paragraph for small screens -->
+				<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed text-justify sm:hidden">
+					Insights and updates from Sōnami on blockchain, AI, and emerging technologies. Exploring decentralized innovation across multiple ecosystems, including Nervos CKB and other UTXO-based blockchains that continue to evolve and push forward the boundaries of blockchain innovation.
+				</p>
+				<!-- Two paragraphs for larger screens -->
+				<div class="hidden sm:block">
+					<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3 text-left">
+						Insights and updates from Sōnami on blockchain, AI, and emerging technologies.
+					</p>
+					<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed text-left">
+						Exploring decentralized innovation across multiple ecosystems, including Nervos CKB and other UTXO-based blockchains that continue to evolve and push forward the boundaries of blockchain innovation.
+					</p>
+				</div>
+			</div>
+
+			<!-- Quick Links - Takes up 1 column (1/4 width) -->
+			<div>
+				<h3 class="font-semibold content-text mb-3">Quick Links</h3>
+				<ul class="space-y-2 text-sm">
+					<li>
+						<a href="/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">All Posts</a>
+					</li>
+					<li>
+						<a href="https://sonami.cc" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Sōnami Home</a>
+					</li>
+					<li>
+						<a href="https://sonami.cc#contact" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contact Us</a>
+					</li>
+				</ul>
+			</div>
+
+			<!-- Topics - Takes up 1 column (1/4 width) -->
+			<div>
+				<h3 class="font-semibold content-text mb-3">Topics</h3>
+				<ul class="space-y-2 text-sm">
+					<li>
+						<a href="/tags/development/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Blockchain Development</a>
+					</li>
+					<li>
+						<a href="/tags/smart-contracts/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Smart Contracts</a>
+					</li>
+					<li>
+						<a href="/tags/nervos/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Nervos CKB</a>
+					</li>
+					<li>
+						<a href="/tags/mining/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Mining</a>
+					</li>
+					<li>
+						<a href="/tags/utxo/" class="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">UTXO</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+
+		<!-- Copyright -->
+		<div class="text-center pt-6 border-t border-slate-200 dark:border-slate-800">
+			<p class="text-xs text-slate-500 dark:text-slate-500">
+				© 2025-2026 Sonami Inc. All rights reserved.
+			</p>
+		</div>
+	</div>
+</footer>
+
+	<!-- Theme Toggle Script -->
+	<script>
+		function toggleTheme() {
+			const currentTheme = localStorage.getItem('theme') || 'system';
+			const themes = ['system', 'light', 'dark'];
+			const currentIndex = themes.indexOf(currentTheme);
+			const nextTheme = themes[(currentIndex + 1) % themes.length];
+
+			localStorage.setItem('theme', nextTheme);
+			updateTheme();
+
+			// Update button text and logo
+			const button = document.getElementById('theme-toggle');
+			if (button) {
+				const icons = { system: '◐', light: '☀', dark: '☾' };
+				const titles = { system: 'System Theme', light: 'Light Theme', dark: 'Dark Theme' };
+				button.textContent = icons[nextTheme];
+				button.title = titles[nextTheme];
+			}
+		}
+
+		// Initialize button on page load
+		window.addEventListener('DOMContentLoaded', () => {
+			const button = document.getElementById('theme-toggle');
+			if (button) {
+				const currentTheme = localStorage.getItem('theme') || 'system';
+				const icons = { system: '◐', light: '☀', dark: '☾' };
+				const titles = { system: 'System Theme', light: 'Light Theme', dark: 'Dark Theme' };
+				button.textContent = icons[currentTheme];
+				button.title = titles[currentTheme];
+			}
+		});
+	</script>
+
+</body></html>
