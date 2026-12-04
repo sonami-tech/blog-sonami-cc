@@ -43,7 +43,7 @@ We go one step further with formal verification of the lock's core rules, which 
 
 Post-quantum math is young, and many schemes have already fallen. Our lock opens only when **both** signatures are valid.
 
-![Post-quantum signature schemes are grouped by the family of math they use. 20 schemes are broken: GGH, NTRUSign, EagleSign, EHT, HAWK, SFLASH, HFE, Rainbow, GeMSS, HPPC, DME-Sign, 3WISE, VOX, RaCoSS, pqsigRM, FuLeeca, WalnutDSA, KAZ-Sign, Xifrat, and eMLE-Sig. 31 schemes are still standing. Our lock uses HAETAE from the lattice family and QR-UOV from the multivariate family.](/assets/images/posts/pq-hybrid-lock/signature-families.svg)
+![Post-quantum signature schemes are grouped by the family of math they use. 20 schemes are broken: GGH, NTRUSign, EagleSign, EHT, HAWK, SFLASH, HFE, Rainbow, GeMSS, HPPC, DME-Sign, 3WISE, VOX, RaCoSS, pqsigRM, FuLeeca, WalnutDSA, KAZ-Sign, Xifrat, and eMLE-Sig. 34 schemes are still standing. SLH-DSA is the standardized version of SPHINCS+. SHRINCS is hash-based. Our lock uses HAETAE from the lattice family and QR-UOV from the multivariate family.](/assets/images/posts/pq-hybrid-lock/signature-families.svg)
 
 - **HAETAE-5** is a lattice scheme that won the Korean post-quantum competition (KpqC).
 - **QR-UOV** is a multivariate scheme in round 3 of NIST's additional signature process.
